@@ -111,14 +111,30 @@ Gimkit block code has no loops and no way to split text, works in whole numbers,
 
 ### Teach it more
 
-Everything Gizmo knows is in [`map/spec.py`](./map/spec.py): tile words, topics, training sentences, and answers. Each answer is one text block, so long answers cost no more than short ones. Then run:
+Everything Gizmo knows is in one plain text file, [`map/gizmo-brain.txt`](./map/gizmo-brain.txt). Its top section explains the format. To add a topic:
+
+```
+topic: pets
+ask: do you have a pet | i like dogs | what is your favorite animal
+say: I'd love a pet! | Pets are the best, {player}!
+say: Maybe a pixel cat. | A dog that guards the spawn pad. | (nothing)
+```
+
+Players can only use tile words, so make sure your `ask:` sentences use some (add a `tile:` line for a new word). Then run:
 
 ```bash
 pip install numpy
 python3 map/compile.py
 ```
 
-This trains the network, rounds it to whole numbers, and checks it on sentences it never saw (96% right). It also packs and checks every program against the block cap, and simulates the map with broadcasts running in different orders. Then it rewrites `BUILD.md` and `preview.html`. `HIDDEN=0` gives a plain network with no hidden layer, which saves about 6 programs.
+It retrains the network and checks it on sentences it never saw. It packs every program under the block cap, simulates the map, and rewrites `BUILD.md` and `preview.html`. Then it prints the **memory meter**:
+
+```
+MEMORY  [##########################..............] 64%   (63,800 of 100,000, estimated)
+  room left: about 470 more answer choices, or about 21 new topics with ~21 answers each, or 62 more word tiles
+```
+
+Answers are the cheapest thing to add (about 8 per program). Topics cost a little more, because they add a score property and brain steps. Tiles cost the most, at one program each. `HIDDEN=0` gives a plain network with no hidden layer, which saves about 6 programs.
 
 ### Not tested in a live map yet
 

@@ -4,11 +4,12 @@
     python3 map/compile.py            # writes map/BUILD.md, map/preview.html, map/out/*
 
 What it does:
-1. Trains a small neural network on map/spec.py: tile words in, topic out.
+1. Trains a small neural network on map/gizmo-brain.txt: tile words in, topic out.
    score = bias + words·W + relu(words·U + c)·V   (a hidden layer, so word
    combinations like NOT COOL or HOW ARE YOU mean something different from
    their words alone). Weights are rounded to whole numbers, because Gimkit
    Number properties hold whole numbers, then retrained around the rounding.
+   Everything it learns comes from map/gizmo-brain.txt.
 2. Turns it into devices. Memory, not blocks, is what runs out first: a block
    code program costs about 500 memory however many blocks it holds (community
    figures; the map cap is 100,000). So every program is packed close to
@@ -33,10 +34,79 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import spec  # noqa: E402
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+BRAIN_FILE = os.environ.get("BRAIN", os.path.join(HERE, "gizmo-brain.txt"))
+
+
+class BrainError(Exception):
+    pass
+
+
+def load_brain(path):
+    """Read gizmo-brain.txt (format explained at the top of that file)."""
+    b = type("Brain", (), {})()
+    b.NAME, b.TILES, b.TOPICS, b.TEST, b.DEMO = "Gizmo", {}, {}, [], []
+    topic = None
+    for n, raw in enumerate(open(path, encoding="utf-8"), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, sep, val = line.partition(":")
+        key, val = key.strip().lower(), val.strip()
+        if not sep:
+            raise BrainError(f"line {n}: expected 'key: value', got {line!r}")
+        split = lambda v: [x.strip() for x in v.split("|")]
+        nothing = lambda x: "" if x.lower() == "(nothing)" else x
+        if key == "name":
+            b.NAME = val
+        elif key == "tile":
+            word, _, alts = val.partition("=")
+            word = word.strip().lower()
+            if not re.fullmatch(r"[a-z']+", word):
+                raise BrainError(f"line {n}: a tile must be one word, got {word!r}")
+            b.TILES[word] = [a.strip().lower() for a in alts.split(",") if a.strip()]
+        elif key == "topic":
+            topic = val.lower()
+            if not re.fullmatch(r"[a-z0-9_]+", topic):
+                raise BrainError(f"line {n}: topic names use letters, numbers and _ only: {val!r}")
+            if topic in b.TOPICS:
+                raise BrainError(f"line {n}: topic {topic!r} appears twice")
+            b.TOPICS[topic] = {"train": [], "say": []}
+        elif key in ("ask", "say"):
+            if topic is None:
+                raise BrainError(f"line {n}: '{key}:' must come after a 'topic:' line")
+            if key == "ask":
+                b.TOPICS[topic]["train"] += [nothing(x) for x in split(val)]
+            else:
+                b.TOPICS[topic]["say"].append([nothing(x) for x in split(val)])
+        elif key == "test":
+            sent, _, want = val.partition("=>")
+            b.TEST.append((sent.strip(), want.strip().lower()))
+        elif key == "demo":
+            b.DEMO += split(val)
+        else:
+            raise BrainError(f"line {n}: unknown key {key!r} (use name, tile, topic, ask, say, test, demo)")
+    for t, v in b.TOPICS.items():
+        if not v["train"] or not v["say"]:
+            raise BrainError(f"topic {t!r} needs at least one ask: line and one say: line")
+        if len(v["say"]) > 3:
+            raise BrainError(f"topic {t!r} has {len(v['say'])} say: lines; the most is 3")
+        # pieces after the first are joined with a space
+        v["say"] = [sl if i == 0 else [(" " + o) if o else "" for o in sl] for i, sl in enumerate(v["say"])]
+    for t in ("more", "unknown"):
+        if t not in b.TOPICS:
+            raise BrainError(f"the brain needs a topic called {t!r}")
+    for sent, want in b.TEST:
+        if want not in b.TOPICS:
+            raise BrainError(f"test {sent!r} expects unknown topic {want!r}")
+    return b
+
+
+try:
+    spec = load_brain(BRAIN_FILE)
+except BrainError as e:
+    sys.exit(f"gizmo-brain.txt problem: {e}")
+
 OUT = os.path.join(HERE, "out")
 
 BLOCK_LIMIT = 75      # Gimkit's cap per block program
@@ -379,7 +449,11 @@ def memory(mp):
     code = sum(1 for d in mp["devices"] if d["blocks"])
     total = (code * MEM["code"] + trig * MEM["trigger"] + texts * MEM["text"]
              + len(mp["properties"]) * MEM["property"] + MEM["lifecycle"])
-    return dict(programs=code, triggers=trig, texts=texts, properties=len(mp["properties"]), total=total)
+    tiles = sum(1 for d in mp["devices"] if d["role"] == "tile" and d["name"] != "SEND")
+    brain = sum(1 for d in mp["devices"] if d["blocks"] and not d["name"].startswith("Say")
+                and (d["role"] == "brain" or d["name"] == "SEND"))
+    return dict(programs=code, triggers=trig, texts=texts, properties=len(mp["properties"]), total=total,
+                tiles=tiles, brain=brain)
 
 
 # ------------------------------------------------------------------ simulator
@@ -494,13 +568,15 @@ def write_sheet(mp, acc, mem, transcript):
     w = L.append
     devs = mp["devices"]
     w("# Gizmo build sheet\n")
-    w("Generated by `map/compile.py`. Do not edit by hand: change `map/spec.py` and re-run.\n")
+    w("Generated by `map/compile.py`. Do not edit by hand: change `map/gizmo-brain.txt` and re-run.\n")
     w(f"- **{mem['programs']} block code programs**, the largest {max(d['cost'] for d in devs)} blocks "
       f"(Gimkit's cap is about {BLOCK_LIMIT}), {sum(d['cost'] for d in devs)} blocks in all")
     w(f"- **{mem['properties']} properties** (Gimkit allows about 128)")
     w(f"- Neural network: {len(mp['tiles'])} word inputs, {mp['hidden']} hidden neurons, "
       f"{len(mp['topics'])} topics. It picks the right topic for **{acc:.0%}** of its training "
       "sentences using only whole numbers")
+    w(f"- Knowledge: {sum(len(sl) for t in spec.TOPICS.values() for sl in t['say'])} answer pieces making "
+      f"{distinct_replies()} different replies")
     w(f"- Memory estimate: **{mem['total']:,} of {MEM_CAP:,}** ({mem['total'] / MEM_CAP:.0%}), using community figures "
       f"of {MEM['code']} per block code program and {MEM['trigger']} per device. Check the memory bar as you build.\n")
 
@@ -564,6 +640,35 @@ def write_sheet(mp, acc, mem, transcript):
         f.write("\n".join(L))
 
 
+def distinct_replies():
+    import math
+    return sum(math.prod(len(sl) for sl in v["say"]) for t, v in spec.TOPICS.items() if t != "more")
+
+
+def meter(mem, mp):
+    """How full the map is, and what still fits."""
+    used = mem["total"]
+    pct = used / MEM_CAP
+    bar = "#" * round(pct * 40) + "." * (40 - round(pct * 40))
+    left = MEM_CAP - used
+    say = [d for d in mp["devices"] if d["name"].startswith("Say")]
+    pieces = sum(len(sl) for t in spec.TOPICS.values() for sl in t["say"])
+    per_prog = pieces / max(len(say), 1)                 # answer pieces per Say program
+    per_piece = (MEM["code"] + MEM["trigger"]) / per_prog
+    topic_cost = 3 * (MEM["code"] + MEM["trigger"]) + MEM["property"]   # rough: 1 property + ~3 programs
+    print("\nMEMORY  [" + bar + f"] {pct:.0%}   ({used:,} of {MEM_CAP:,}, estimated)")
+    print(f"  word tiles {mem['tiles']}, brain programs {mem['brain']}, answer programs {len(say)}, "
+          f"properties {mem['properties']}")
+    if left > 0:
+        print(f"  room left: about {int(left / per_piece)} more answer choices, "
+              f"or about {int(left / topic_cost)} new topics with ~{int(per_prog * 3)} answers each,"
+              f" or {int(left / (MEM['code'] + MEM['trigger'] + MEM['text']))} more word tiles")
+    else:
+        print(f"  OVER by {-left:,}: remove topics, answers or tiles from gizmo-brain.txt")
+    if pct > 0.9:
+        print("  note: your terrain, NPC, decorations and tile labels also use memory, so leave a little room")
+
+
 # ------------------------------------------------------------------ main
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -603,7 +708,7 @@ def main():
     transcript = "\n".join(lines)
     print(transcript)
     mem = memory(mp)
-    print(mem)
+    meter(mem, mp)
     with open(os.path.join(OUT, "gizmo.json"), "w") as f:
         json.dump(mp, f, indent=1)
     with open(os.path.join(OUT, "transcript.txt"), "w") as f:
