@@ -20,8 +20,10 @@
   #speech { flex:1; position:relative; }
   #speech::after { content:""; position:absolute; left:-12px; bottom:14px; border:9px solid transparent; border-right-color:#111; }
   #said { margin: 0 16px 10px; background:#e8ecff; }
-  #pads { position:relative; display:grid; grid-template-columns: repeat(7, 1fr); gap:10px; padding: 12px 16px 18px; }
-  .pad { position:relative; height:52px; border-radius:10px; background:var(--tile); border:3px solid rgba(0,0,0,.35);
+  #namebox { display:block; margin: 0 16px 6px; font-size: 12px; font-weight: 600; }
+  #namebox input { font: inherit; padding: 2px 6px; border-radius: 6px; border: 2px solid #111; width: 120px; }
+  #pads { position:relative; display:grid; grid-template-columns: repeat(8, 1fr); gap:10px; padding: 12px 16px 18px; }
+  .pad { position:relative; height:44px; font-size:12px; border-radius:10px; background:var(--tile); border:3px solid rgba(0,0,0,.35);
          display:grid; place-items:center; font-weight:800; letter-spacing:.5px; cursor:pointer; user-select:none;
          box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); transition: transform .08s; }
   .pad.send { background:#1f9d55; } .pad.clear { background:#c0392b; }
@@ -48,15 +50,17 @@
   <div id="world">
     <div id="stage"><div id="npc">🤖</div><div id="speech" class="screen"></div></div>
     <div id="said" class="screen"></div>
+    <label id="namebox">Your player name <input id="pname" value="Player" maxlength="20"></label>
     <div id="pads"><div id="me"></div></div>
   </div>
   <div id="panel">
-    <div class="box"><h2>Intent scores (Number properties)</h2><div id="scores"></div></div>
+    <div class="box"><h2>Topic scores (Number properties, live)</h2><div id="scores"></div></div>
     <div class="box"><h2>Channel broadcasts (what the brain triggers did)</h2><div id="log"></div></div>
   </div>
 </main>
 <script>
 var MAP = /*__MAP__*/null;
+var playerName = document.getElementById("pname");
 
 // ---- Gimkit-like runtime: properties, channels, block code (same rules as map/compile.py's simulator)
 var P = {}, TEXT = {}, byChannel = {}, queue = [], logEl = document.getElementById("log");
@@ -66,30 +70,27 @@ MAP.devices.forEach(function (d) {
   if (d.event.on === "channel") (byChannel[d.event.channel] = byChannel[d.event.channel] || []).push(d);
 });
 function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
-function ev(e, v) {
+function ev(e) {
   switch (e[0]) {
     case "num": case "txt": return e[1];
     case "getp": return P[e[1]];
-    case "getv": return e[1] in v ? v[e[1]] : 0;
-    case "join": return e[1].map(function (x) { return String(ev(x, v)); }).join("");
+    case "pname": return playerName.value.trim() || "Player";
+    case "join": return e[1].map(function (x) { return String(ev(x)); }).join("");
     case "rand": return rand(e[1], e[2]);
-    case "ar": var a = ev(e[2], v), b = ev(e[3], v); return e[1] === "+" ? a + b : e[1] === "-" ? a - b : a * b;
-    case "cmp": var x = ev(e[2], v), y = ev(e[3], v); return e[1] === ">" ? x > y : e[1] === "<" ? x < y : x === y;
+    case "ar": var a = ev(e[2]), b = ev(e[3]);
+      return e[1] === "+" ? a + b : e[1] === "-" ? a - b : e[1] === "*" ? a * b : (b ? a % b : 0);
+    case "cmp": var x = ev(e[2]), y = ev(e[3]); return e[1] === ">" ? x > y : e[1] === "<" ? x < y : x === y;
   }
   throw new Error("bad expr " + e[0]);
 }
-function run(dev, stmts, v) {
+function run(dev, stmts) {
   stmts.forEach(function (st) {
     switch (st[0]) {
-      case "setp": P[st[1]] = ev(st[2], v); break;
-      case "setv": v[st[1]] = ev(st[2], v); break;
-      case "if": if (ev(st[1], v)) run(dev, st[2], v); break;
-      case "ifchain":
-        for (var i = 0; i < st[1].length; i++) if (ev(st[1][i][0], v)) { run(dev, st[1][i][1], v); return; }
-        run(dev, st[2], v); break;
-      case "seq": run(dev, st[1], v); break;
+      case "setp": P[st[1]] = ev(st[2]); break;
+      case "if": if (ev(st[1])) run(dev, st[2]); break;
       case "bc": queue.push(st[1]); break;
-      case "settext": TEXT[dev.name] = ev(st[1], v); break;
+      case "settext": TEXT[dev.name] = ev(st[1]); break;
+      default: throw new Error("bad stmt " + st[0]);
     }
   });
 }
@@ -98,16 +99,18 @@ function drain(from) {
   while (queue.length) {
     var ch = queue.shift();
     chain.push(ch);
-    (byChannel[ch] || []).forEach(function (d) { run(d, d.blocks, {}); });
+    (byChannel[ch] || []).forEach(function (d) { run(d, d.blocks); });
   }
-  logEl.textContent += chain.join(" → ") + "\n";
+  var shown = [], n = 0;
+  chain.forEach(function (c) { if (shown[shown.length - 1] === c) return; shown.push(c); });
+  logEl.textContent += shown.join(" → ") + "\n";
   logEl.scrollTop = logEl.scrollHeight;
   render();
 }
 function stepOn(label) {
   var d = MAP.devices.find(function (d) { return d.event.on === "triggered" && d.settings.label === label; });
   if (!d) return;
-  run(d, d.blocks, {});
+  run(d, d.blocks);
   drain(label);
 }
 
@@ -116,12 +119,12 @@ var speech = document.getElementById("speech"), said = document.getElementById("
 function render() {
   speech.textContent = TEXT["Gizmo speech"];
   said.textContent = TEXT["You said"];
-  var vals = MAP.intents.map(function (k) { return P["s_" + k]; });
+  var vals = MAP.topics.map(function (k) { return P["s_" + k]; });
   var best = 0;
   vals.forEach(function (x, i) { if (x > vals[best]) best = i; });
   var max = Math.max.apply(null, vals.concat([1]));
   scores.innerHTML = "";
-  MAP.intents.forEach(function (k, i) {
+  MAP.topics.forEach(function (k, i) {
     var row = document.createElement("div");
     if (i === best) row.className = "win";
     row.innerHTML = '<span class="n"></span><span class="v"></span><i></i>';

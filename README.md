@@ -84,43 +84,49 @@ If all four tiles on screen match `correct` + the 3 wrong, it clicks `correct`. 
 
 ## Gizmo: a talking NPC built only from Gimkit Creative devices
 
-[`map/`](./map) builds **Gizmo**, an NPC you talk to inside a Creative map. It needs no scripts, console, or internet: its brain is Triggers, Properties, channels and block code.
+[`map/`](./map) builds **Gizmo**, an NPC you talk to inside a Creative map. It uses no scripts, no console and no internet. Its brain is a small neural network stored in Triggers, Properties, channels and block code.
 
-**Try it first:** open [`map/preview.html`](./map/preview.html) in a browser (download it, then double-click). It runs the exact devices and block code from the build sheet.
+**Try it first:** open [`map/preview.html`](./map/preview.html) in a browser (download it, then double-click). It runs the exact devices and block code from the build sheet, and shows the topic scores and broadcasts live.
+
+### What it can do
+
+- **47 word tiles** to talk with: HI, HOW, ARE, YOU, NOT, MAKE, MORE, DOOR, SHOP, TIMER, ENEMY, JOKE, IDEA…
+- **43 topics**: 21 Creative building topics (doors, shops, timers, parkour, quizzes, wires, channels, triggers, zones, sentries, checkpoints, properties, block code…) plus small talk, feelings, jokes, riddles, fun facts and map ideas
+- **Word combinations**: a hidden layer lets HOW ARE YOU differ from HOW MAKE DOOR, and YOU NOT COOL differ from YOU COOL
+- **Memory**: MORE gives another answer on the last topic
+- **Your name**: it greets the player who stepped on SEND by name
+- **Lots of answers**: each reply is up to 3 parts, each picked at random from up to 20 options. That makes hundreds of different replies.
 
 ### How it works inside the map
 
-Gimkit block code has no loops, no text-splitting blocks, whole numbers only, and about 75 blocks per program. Players also can't type. So Gizmo is built like this:
+Gimkit block code has no loops and no way to split text, works in whole numbers, and allows about 75 blocks per program. Players also can't type. Memory is what runs out first: each block-code program costs about 500 of a map's 100,000 memory, however many blocks it holds (community figures). So Gizmo packs every program close to 70 blocks:
 
-1. **Players talk with word tiles.** Each tile is a visible Trigger (HI, HOW, MAKE, DOOR, JOKE…). Walking onto one adds the word to the sentence on a Text screen. SEND asks Gizmo, CLEAR wipes the sentence.
-2. **A tiny neural network works out what you mean.** Each tile's block code adds its trained weights to 21 intent scores (Number properties). Together they form a one-layer network, with the biases as property defaults. The **Think** triggers pick the highest score, without loops: a chain of `if score > best` blocks split across three Triggers.
-3. **A phrase model writes the reply.** **Route** broadcasts to the winning intent's **Say** trigger. That trigger builds a reply from slots, picking each piece with `random integer` and joining it with `create text with`. That gives each topic dozens of different replies. Then it broadcasts `speak` (the speech Text device shows it) and `reset`.
-
-```
-tile → said     SEND → think → think-2 → think-3 → route → say-<topic> → speak + reset
-```
+1. **Word tiles** (visible Triggers): stepping on one adds its trained weights to 43 topic scores and 6 hidden neurons (Number properties), and adds the word to the "You:" screen.
+2. **SEND** starts the brain: 14 programs that hand off over channels. They run the hidden layer (ReLU and weights), pick the highest score, apply MORE memory, roll dice, and reset the scores for next time.
+3. **Say** programs all listen on one channel. Each answer is guarded by `topic = idx` and `remainder of roll ÷ n = i`, so it doesn't matter which order Gimkit runs them in. Then the speech Text device shows the three parts.
 
 ### Build it
 
-[`map/BUILD.md`](./map/BUILD.md) lists every property, device, channel and block, in build order. In total: 25 properties and 58 block programs (24 word tiles, SEND, CLEAR, 2 screens, 30 brain Triggers), and none is over 66 blocks. Add a Lifecycle device that broadcasts `reset` at game start.
+[`map/BUILD.md`](./map/BUILD.md) lists every property (with defaults), device, setting, channel and block, in order. It totals 110 block programs and 60 properties, and estimates about 64% of map memory, which leaves room for your terrain. One Lifecycle device broadcasts `clear` at game start.
 
-### Change what Gizmo knows
+### Teach it more
 
-Edit [`map/spec.py`](./map/spec.py) to change tile words, topics, training sentences and reply phrases, then:
+Everything Gizmo knows is in [`map/spec.py`](./map/spec.py): tile words, topics, training sentences, and answers. Each answer is one text block, so long answers cost no more than short ones. Then run:
 
 ```bash
 pip install numpy
 python3 map/compile.py
 ```
 
-This retrains the network, checks every program against the block limit (splitting long ones), and simulates the map. It then rewrites `BUILD.md` and `preview.html`.
+This trains the network, rounds it to whole numbers, and checks it on sentences it never saw (96% right). It also packs and checks every program against the block cap, and simulates the map with broadcasts running in different orders. Then it rewrites `BUILD.md` and `preview.html`. `HIDDEN=0` gives a plain network with no hidden layer, which saves about 6 programs.
 
-### Not checked in a live map yet
+### Not tested in a live map yet
 
-This hasn't been built in a real map. The block names and devices come from Gimkit Creative's block set: `Set/Get Property`, `Set/Get variable`, `Random integer from a to b`, `Compare`, `if/else`, `Create text with`, `Broadcast Message On Channel`, and `Set Text` on a Text device. Things to watch:
-- **Memory:** 58 programs is a lot. Trim tiles or topics in `spec.py` if the map's memory runs out.
-- **Text length:** Text devices may cut off long lines.
-- **Shared sentence:** properties are global, so one player talks at a time.
+The blocks used: Set/Get Property, Random integer, Remainder, arithmetic, Compare, If, Create text with, Triggering player's name, Broadcast message on channel, and Set Text. Things to watch:
+- **Memory figures** come from community guides, so watch the memory bar.
+- **Reply order**: if replies ever show one turn late, Gimkit is running `speak` before the Say programs finish. Add a Trigger with a short Trigger Delay between them.
+- **One speaker at a time**: properties are global, so one player talks at a time.
+- **Tile spacing**: leave gaps between tiles, because touching a tile says its word.
 
 ## License
 
