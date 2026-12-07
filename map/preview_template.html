@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizmo map preview</title>
+<style>
+  :root { --grass:#5cb85c; --grass2:#54ad54; --tile:#2f3a8f; --tile-hi:#ffd23f; --ink:#111; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:#1b1f3b; color:#fff; display:flex; justify-content:center; }
+  main { width: min(980px, 100%); padding: 18px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 14px; opacity: .8; font-size: 13px; }
+  #world { position: relative; border-radius: 14px; overflow: hidden; border: 3px solid #fff;
+           background: repeating-conic-gradient(var(--grass) 0 25%, var(--grass2) 0 50%) 0 0 / 48px 48px; }
+  #stage { display:flex; align-items:flex-end; gap:14px; padding:16px 16px 8px; }
+  #npc { width:64px; height:64px; border-radius:16px; background:#ffd23f; display:grid; place-items:center; font-size:36px;
+         border:3px solid #111; flex:none; }
+  .screen { background:#fff; color:var(--ink); border:3px solid #111; border-radius:12px; padding:8px 12px; font-weight:600; min-height:44px; }
+  #speech { flex:1; position:relative; }
+  #speech::after { content:""; position:absolute; left:-12px; bottom:14px; border:9px solid transparent; border-right-color:#111; }
+  #said { margin: 0 16px 10px; background:#e8ecff; }
+  #pads { position:relative; display:grid; grid-template-columns: repeat(7, 1fr); gap:10px; padding: 12px 16px 18px; }
+  .pad { position:relative; height:52px; border-radius:10px; background:var(--tile); border:3px solid rgba(0,0,0,.35);
+         display:grid; place-items:center; font-weight:800; letter-spacing:.5px; cursor:pointer; user-select:none;
+         box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); transition: transform .08s; }
+  .pad.send { background:#1f9d55; } .pad.clear { background:#c0392b; }
+  .pad.on { background: var(--tile-hi); color: var(--ink); transform: translateY(2px); }
+  #me { position:absolute; width:30px; height:30px; border-radius:50%; background:#3a86ff; border:3px solid #fff;
+        box-shadow:0 2px 0 rgba(0,0,0,.4); transition: left .12s, top .12s; pointer-events:none; z-index:2; }
+  #panel { display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:14px; }
+  .box { background:#151833; border-radius:12px; padding:12px; font-size:12px; }
+  .box h2 { font-size:13px; margin:0 0 8px; opacity:.85; }
+  #log { font-family: ui-monospace, monospace; height: 220px; overflow-y:auto; white-space:pre-wrap; opacity:.9; }
+  #scores div { display:flex; align-items:center; gap:6px; margin:2px 0; font-family: ui-monospace, monospace; }
+  #scores span.n { width:82px; } #scores span.v { width:24px; text-align:right; }
+  #scores i { height:8px; background:#6c4bd8; border-radius:4px; }
+  #scores div.win i { background:#ffd23f; } #scores div.win { color:#ffd23f; }
+  kbd { background:#fff; color:#111; border-radius:4px; padding:0 5px; font-size:12px; }
+  @media (max-width: 700px) { #pads { grid-template-columns: repeat(4, 1fr); } #panel { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gizmo: an NPC whose brain is built from Gimkit Creative devices</h1>
+  <p class="sub">This page runs the exact devices, properties, channels and block code from <code>map/BUILD.md</code>.
+    Click word tiles (or move with <kbd>WASD</kbd>/arrows and step with <kbd>Space</kbd>) to build a sentence, then step on SEND.</p>
+  <div id="world">
+    <div id="stage"><div id="npc">🤖</div><div id="speech" class="screen"></div></div>
+    <div id="said" class="screen"></div>
+    <div id="pads"><div id="me"></div></div>
+  </div>
+  <div id="panel">
+    <div class="box"><h2>Intent scores (Number properties)</h2><div id="scores"></div></div>
+    <div class="box"><h2>Channel broadcasts (what the brain triggers did)</h2><div id="log"></div></div>
+  </div>
+</main>
+<script>
+var MAP = /*__MAP__*/null;
+
+// ---- Gimkit-like runtime: properties, channels, block code (same rules as map/compile.py's simulator)
+var P = {}, TEXT = {}, byChannel = {}, queue = [], logEl = document.getElementById("log");
+MAP.properties.forEach(function (p) { P[p.name] = p["default"]; });
+MAP.devices.forEach(function (d) {
+  if (d.kind === "text") TEXT[d.name] = d.settings.text;
+  if (d.event.on === "channel") (byChannel[d.event.channel] = byChannel[d.event.channel] || []).push(d);
+});
+function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function ev(e, v) {
+  switch (e[0]) {
+    case "num": case "txt": return e[1];
+    case "getp": return P[e[1]];
+    case "getv": return e[1] in v ? v[e[1]] : 0;
+    case "join": return e[1].map(function (x) { return String(ev(x, v)); }).join("");
+    case "rand": return rand(e[1], e[2]);
+    case "ar": var a = ev(e[2], v), b = ev(e[3], v); return e[1] === "+" ? a + b : e[1] === "-" ? a - b : a * b;
+    case "cmp": var x = ev(e[2], v), y = ev(e[3], v); return e[1] === ">" ? x > y : e[1] === "<" ? x < y : x === y;
+  }
+  throw new Error("bad expr " + e[0]);
+}
+function run(dev, stmts, v) {
+  stmts.forEach(function (st) {
+    switch (st[0]) {
+      case "setp": P[st[1]] = ev(st[2], v); break;
+      case "setv": v[st[1]] = ev(st[2], v); break;
+      case "if": if (ev(st[1], v)) run(dev, st[2], v); break;
+      case "ifchain":
+        for (var i = 0; i < st[1].length; i++) if (ev(st[1][i][0], v)) { run(dev, st[1][i][1], v); return; }
+        run(dev, st[2], v); break;
+      case "seq": run(dev, st[1], v); break;
+      case "bc": queue.push(st[1]); break;
+      case "settext": TEXT[dev.name] = ev(st[1], v); break;
+    }
+  });
+}
+function drain(from) {
+  var chain = [from];
+  while (queue.length) {
+    var ch = queue.shift();
+    chain.push(ch);
+    (byChannel[ch] || []).forEach(function (d) { run(d, d.blocks, {}); });
+  }
+  logEl.textContent += chain.join(" → ") + "\n";
+  logEl.scrollTop = logEl.scrollHeight;
+  render();
+}
+function stepOn(label) {
+  var d = MAP.devices.find(function (d) { return d.event.on === "triggered" && d.settings.label === label; });
+  if (!d) return;
+  run(d, d.blocks, {});
+  drain(label);
+}
+
+// ---- screens
+var speech = document.getElementById("speech"), said = document.getElementById("said"), scores = document.getElementById("scores");
+function render() {
+  speech.textContent = TEXT["Gizmo speech"];
+  said.textContent = TEXT["You said"];
+  var vals = MAP.intents.map(function (k) { return P["s_" + k]; });
+  var best = 0;
+  vals.forEach(function (x, i) { if (x > vals[best]) best = i; });
+  var max = Math.max.apply(null, vals.concat([1]));
+  scores.innerHTML = "";
+  MAP.intents.forEach(function (k, i) {
+    var row = document.createElement("div");
+    if (i === best) row.className = "win";
+    row.innerHTML = '<span class="n"></span><span class="v"></span><i></i>';
+    row.children[0].textContent = k;
+    row.children[1].textContent = vals[i];
+    row.children[2].style.width = Math.max(0, vals[i]) / max * 120 + "px";
+    scores.appendChild(row);
+  });
+}
+
+// ---- the floor: tiles + a player you can walk
+var padsEl = document.getElementById("pads"), me = document.getElementById("me");
+var labels = MAP.devices.filter(function (d) { return d.role === "tile"; }).map(function (d) { return d.settings.label; });
+var pads = labels.map(function (label) {
+  var el = document.createElement("div");
+  el.className = "pad" + (label === "SEND" ? " send" : label === "CLEAR" ? " clear" : "");
+  el.textContent = label;
+  el.addEventListener("click", function () { moveTo(pads.indexOf(el)); press(); });
+  padsEl.appendChild(el);
+  return el;
+});
+var cols = function () { return getComputedStyle(padsEl).gridTemplateColumns.split(" ").length; };
+var at = -1;
+function moveTo(i) {
+  if (i < 0 || i >= pads.length) return;
+  at = i;
+  var r = pads[i].getBoundingClientRect(), pr = padsEl.getBoundingClientRect();
+  me.style.left = (r.left - pr.left + r.width / 2 - 15) + "px";
+  me.style.top = (r.top - pr.top + r.height / 2 - 15) + "px";
+}
+// In the real map the tiles have gaps, so you only step on the one you want.
+function press() {
+  if (at < 0) return;
+  var el = pads[at];
+  el.classList.add("on");
+  setTimeout(function () { el.classList.remove("on"); }, 250);
+  stepOn(labels[at]);
+}
+addEventListener("keydown", function (e) {
+  var c = cols(), k = e.key.toLowerCase(), i = at < 0 ? 0 : at;
+  if (k === " " || k === "enter" || k === "e") { e.preventDefault(); return at < 0 ? moveTo(0) : press(); }
+  var d = { arrowleft: -1, a: -1, arrowright: 1, d: 1, arrowup: -c, w: -c, arrowdown: c, s: c }[k];
+  if (d === undefined) return;
+  e.preventDefault();
+  if (at < 0) return moveTo(0);
+  var j = i + d;
+  if (j >= 0 && j < pads.length) moveTo(j);
+});
+me.style.left = "-40px";
+render();
+window.GIZMO = { stepOn: stepOn, P: P, TEXT: TEXT, say: function (words) {
+  words.split(/\s+/).filter(Boolean).forEach(function (w) { stepOn(w.toUpperCase()); });
+  stepOn("SEND");
+  return TEXT["Gizmo speech"];
+} };
+</script>
+</body>
+</html>

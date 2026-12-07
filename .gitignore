@@ -1,2 +1,4 @@
 .DS_Store
 *.log
+map/out/
+__pycache__/

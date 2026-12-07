@@ -82,6 +82,46 @@ If all four tiles on screen match `correct` + the 3 wrong, it clicks `correct`. 
 | It opens Answer Questions but never picks | Wait a question or two so network sniff can cache `isCorrect`. |
 | Stuck on a checkmark / +Energy screen | It should hit Continue; if not, click Continue once and let it resume. |
 
+## Gizmo: a talking NPC built only from Gimkit Creative devices
+
+[`map/`](./map) builds **Gizmo**, an NPC you talk to inside a Creative map. It needs no scripts, console, or internet: its brain is Triggers, Properties, channels and block code.
+
+**Try it first:** open [`map/preview.html`](./map/preview.html) in a browser (download it, then double-click). It runs the exact devices and block code from the build sheet.
+
+### How it works inside the map
+
+Gimkit block code has no loops, no text-splitting blocks, whole numbers only, and about 75 blocks per program. Players also can't type. So Gizmo is built like this:
+
+1. **Players talk with word tiles.** Each tile is a visible Trigger (HI, HOW, MAKE, DOOR, JOKE…). Walking onto one adds the word to the sentence on a Text screen. SEND asks Gizmo, CLEAR wipes the sentence.
+2. **A tiny neural network works out what you mean.** Each tile's block code adds its trained weights to 21 intent scores (Number properties). Together they form a one-layer network, with the biases as property defaults. The **Think** triggers pick the highest score, without loops: a chain of `if score > best` blocks split across three Triggers.
+3. **A phrase model writes the reply.** **Route** broadcasts to the winning intent's **Say** trigger. That trigger builds a reply from slots, picking each piece with `random integer` and joining it with `create text with`. That gives each topic dozens of different replies. Then it broadcasts `speak` (the speech Text device shows it) and `reset`.
+
+```
+tile → said     SEND → think → think-2 → think-3 → route → say-<topic> → speak + reset
+```
+
+### Build it
+
+[`map/BUILD.md`](./map/BUILD.md) lists every property, device, channel and block, in build order. In total: 25 properties and 58 block programs (24 word tiles, SEND, CLEAR, 2 screens, 30 brain Triggers), and none is over 66 blocks. Add a Lifecycle device that broadcasts `reset` at game start.
+
+### Change what Gizmo knows
+
+Edit [`map/spec.py`](./map/spec.py) to change tile words, topics, training sentences and reply phrases, then:
+
+```bash
+pip install numpy
+python3 map/compile.py
+```
+
+This retrains the network, checks every program against the block limit (splitting long ones), and simulates the map. It then rewrites `BUILD.md` and `preview.html`.
+
+### Not checked in a live map yet
+
+This hasn't been built in a real map. The block names and devices come from Gimkit Creative's block set: `Set/Get Property`, `Set/Get variable`, `Random integer from a to b`, `Compare`, `if/else`, `Create text with`, `Broadcast Message On Channel`, and `Set Text` on a Text device. Things to watch:
+- **Memory:** 58 programs is a lot. Trim tiles or topics in `spec.py` if the map's memory runs out.
+- **Text length:** Text devices may cut off long lines.
+- **Shared sentence:** properties are global, so one player talks at a time.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE).
