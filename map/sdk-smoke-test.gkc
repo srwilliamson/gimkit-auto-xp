@@ -1,0 +1,102 @@
+# Gizmo SDK smoke test: every Gimkit feature Gizmo relies on, in 14 devices.
+#   node src/cli.mjs check    sdk-smoke-test.gkc
+#   node src/cli.mjs simulate sdk-smoke-test.gkc --fire t-start     (offline)
+#   node src/cli.mjs run      sdk-smoke-test.gkc                   (live, in an EMPTY test map)
+# Then play the map, walk onto the visible trigger "T Pad", and read the "T Result" text.
+
+layout origin 72,72 gap 95,68
+
+place property t_num   at r0c0
+place property t_neg   at r0c1
+place property t_roll  at r0c2
+place property t_mod   at r0c3
+place property t_hits  at r0c4
+place property t_name  at r1c0
+place property t_order at r1c1
+place trigger "T Pad"  at r2c0
+place trigger "T A"    at r2c1
+place trigger "T B"    at r2c2
+place trigger "T C1"   at r2c3
+place trigger "T C2"   at r2c4
+place trigger "T Math" at r3c0
+place trigger "T Big"  at r3c1
+place text "T Result"  at r3c2
+
+property t_num   = 5
+property t_neg   = 0
+property t_roll  = 0
+property t_mod   = 0
+property t_hits  = 0
+property t_name  = "" type Text
+property t_order = "" type Text
+
+text "T Result"
+
+# T Pad is the only thing a player touches. It also receives t-start so the
+# offline simulator can fire it: gkc simulate sdk-smoke-test.gkc --fire t-start
+trigger "T Pad"  receives t-start
+trigger "T A"    receives t-a hidden
+trigger "T B"    receives t-b hidden
+trigger "T C1"   receives t-c hidden
+trigger "T C2"   receives t-c hidden
+trigger "T Math" receives t-math hidden
+trigger "T Big"  receives t-math hidden
+
+# 1. Triggering player's name inside a Trigger's own "When triggered" code.
+# 2. Broadcast order. The SDK simulator (queued) shows order=Aa12 on screen and Aa12B after;
+#    if Gimkit runs broadcasts immediately (nested) the screen shows ABa12.
+blocks "T Pad" when triggered {
+  property t_name = player.name
+  property t_order = ""
+  property t_hits = {t_hits} + 1
+  broadcast "t-a"
+  broadcast "t-c"
+  broadcast "t-math"
+  broadcast "t-show"
+}
+
+blocks "T A" {
+  property t_order = {t_order} + "A"
+  broadcast "t-b"
+  property t_order = {t_order} + "a"
+}
+
+blocks "T B" {
+  property t_order = {t_order} + "B"
+}
+
+# 3. Two triggers on one channel: both must run (order shows which went first).
+blocks "T C1" {
+  property t_order = {t_order} + "1"
+}
+blocks "T C2" {
+  property t_order = {t_order} + "2"
+}
+
+# 4. Big random range, Remainder, negative number literal, If + Compare.
+blocks "T Math" {
+  property t_roll = random(1, 232792560)
+  property t_mod = {t_roll} % 7
+  property t_neg = {t_num} + -9
+  if {t_mod} == {t_mod} {
+    property t_num = {t_num} + 0
+  }
+}
+
+# 6. A near-full program (the shape of Gizmo's answer programs) to test the block cap and memory cost.
+blocks "T Big" {
+  if {t_roll} % 7 == 0 { property t_name = {t_name} + " #0" }
+  if {t_roll} % 7 == 1 { property t_name = {t_name} + " #1" }
+  if {t_roll} % 7 == 2 { property t_name = {t_name} + " #2" }
+  if {t_roll} % 7 == 3 { property t_name = {t_name} + " #3" }
+  if {t_roll} % 7 == 4 { property t_name = {t_name} + " #4" }
+  if {t_roll} % 7 == 5 { property t_name = {t_name} + " #5" }
+  if {t_roll} % 7 == 6 { property t_name = {t_name} + " #6" }
+}
+
+# 5. Set Text on a Text device, on a channel, joining numbers and text.
+blocks "T Result" on t-show {
+  text = "hits=" + {t_hits} + " name=" + {t_name} + " order=" + {t_order} + " roll=" + {t_roll} + " mod=" + {t_mod} + " neg=" + {t_neg}
+}
+
+screenshot smoke-built
