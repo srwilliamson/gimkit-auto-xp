@@ -34,6 +34,8 @@ import sys
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAIN_FILE = os.environ.get("BRAIN", os.path.join(HERE, "gizmo-brain.txt"))
 
@@ -109,18 +111,19 @@ except BrainError as e:
 
 OUT = os.path.join(HERE, "out")
 
-BLOCK_LIMIT = 75      # Gimkit's cap per block program
-BLOCK_BUDGET = 70     # packing target, a little under the cap
+BLOCK_LIMIT = 75      # Gimkit's hard cap: 75 pieces per block code (more = the edit is silently thrown away)
+BLOCK_BUDGET = 73     # packing target, a little under the cap
 HIDDEN = int(os.environ.get("HIDDEN", 6))       # hidden neurons (0 = plain linear network)
 MAX_V_TERMS = int(os.environ.get("MAX_V_TERMS", 140))   # hidden -> topic connections kept
-TILE_TERMS = 15       # weights per word tile (4 blocks each) so a tile fits one program
+TILE_TERMS = 11       # weights per word tile (6 pieces each) so a tile fits one program
 QMAX = int(os.environ.get("QMAX", 30))   # hidden weights are whole numbers in -QMAX..QMAX
-ROLL_MAX = 232792560 # lcm(1..20): roll % n is fair for any slot with up to 20 options
+MAX_OPTIONS = 99      # dice code = topic*100 + choice, so a slot can hold up to 99 choices
 MAX_SLOTS = 3
 STEPS = int(os.environ.get("STEPS", 6000))
 
 # Memory per item (community figures; check the in-game memory bar).
-MEM = {"code": 500, "trigger": 40, "text": 40, "property": 40, "lifecycle": 40}
+# Memory per item, read from the editor's labels in the live test (2026-12-07).
+MEM = {"code": 500, "trigger": 40, "text": 60, "property": 10}
 MEM_CAP = 100_000
 
 TILES = list(spec.TILES)
@@ -281,16 +284,19 @@ def eq(a, b): return ["cmp", "=", a, b]
 
 
 def cost(n):
-    """Block count, counting every block including literals (as Gimkit does)."""
+    """Pieces, counted the way the live Gimkit editor counts them (checked in the live test):
+    every block counts, including the Text block holding a property or channel name."""
     if isinstance(n[0], list):
         return sum(cost(x) for x in n)
     op = n[0]
-    if op in ("num", "txt", "getp", "pname"): return 1
-    if op == "rand": return 3
-    if op == "bc": return 2          # broadcast block + its channel text
-    if op == "join": return 1 + sum(cost(x) for x in n[1])
+    if op in ("num", "txt", "pname"): return 1
+    if op == "getp": return 2                      # Get Property + its name
+    if op == "rand": return 1 + cost(n[1]) + cost(n[2])
+    if op == "bc": return 2                        # Broadcast + channel name
+    if op == "join":                               # a + b + c = nested two-way joins
+        return len(n[1]) - 1 + sum(cost(x) for x in n[1])
     if op in ("ar", "cmp"): return 1 + cost(n[2]) + cost(n[3])
-    if op == "setp": return 1 + cost(n[2])
+    if op == "setp": return 2 + cost(n[2])         # Set Property + its name
     if op == "settext": return 1 + cost(n[1])
     if op == "if": return 1 + cost(n[1]) + sum(cost(s) for s in n[2])
     raise ValueError(op)
@@ -309,42 +315,39 @@ class Map:
         self.devices.append({"name": name, "kind": kind, "role": role, "event": event,
                              "blocks": blocks, "settings": settings, "cost": c})
 
-    def chain(self, name, event, stmts, role, kind="trigger", **settings):
-        """A step list too long for one program: cut into full programs linked by channels."""
+    def chain(self, first, rest, event, stmts, role, **settings):
+        """A step list too long for one program: cut into full programs linked by channels.
+        The first program is `first` (fired by `event`); the others are `rest 2`, `rest 3`...
+        Broadcasts are queued first-in first-out (live test), so the steps run in order."""
         chunks, cur = [], []
         for st in stmts:
             if cur and cost(cur) + cost(st) + 2 > BLOCK_BUDGET:
                 chunks.append(cur); cur = []
             cur.append(st)
         chunks.append(cur)
-        base = slug(name)
+        base = slug(rest)
         for i, ch in enumerate(chunks):
             if i + 1 < len(chunks):
                 ch = ch + [bc(f"{base}-{i + 2}")]
-            self.add(name if i == 0 else f"{name} {i + 1}", kind if i == 0 else "trigger",
-                     event if i == 0 else {"on": "channel", "channel": f"{base}-{i + 1}"},
-                     ch, role if i == 0 else "brain", **(settings if i == 0 else {}))
+            if i == 0:
+                self.add(first, "trigger", event, ch, role, **settings)
+            else:
+                self.add(f"{rest} {i + 1}", "trigger", {"on": "channel", "channel": f"{base}-{i + 1}"},
+                         ch, "brain")
         return len(chunks)
 
-    def pack(self, name, event, units, role):
-        """Order-free units (guarded by topic) packed into as few programs as possible."""
-        progs, cur, cur_topic, n = [], [], None, 0
-        for topic_idx, st in units:
-            add_cost = cost(st) + (0 if topic_idx == cur_topic else 4)
-            if cur and cost(cur) + add_cost > BLOCK_BUDGET:
-                progs.append(cur); cur, cur_topic = [], None
-                add_cost = cost(st) + 4
-            if topic_idx == cur_topic:
-                cur[-1][2].append(st)
-            else:
-                cur.append(["if", eq(getp("idx"), num(topic_idx)), [st]])
-                cur_topic = topic_idx
+    def pack(self, name, channel, units):
+        """Order-free statements packed into as few full programs as possible, all on one channel."""
+        progs, cur = [], []
+        for st in units:
+            if cur and cost(cur) + cost(st) > BLOCK_BUDGET:
+                progs.append(cur); cur = []
+            cur.append(st)
         if cur:
             progs.append(cur)
         for i, p in enumerate(progs):
-            n += 1
-            self.add(f"{name} {i + 1}", "trigger", event, p, role)
-        return n
+            self.add(f"{name} {i + 1}", "trigger", {"on": "channel", "channel": channel}, p, "brain")
+        return len(progs)
 
 
 def slug(s):
@@ -364,28 +367,42 @@ def text_expr(s):
     return ["join", out]
 
 
+SAID_TEXT = "You: (walk on words)"
+
+
+def speech_text():
+    return f"{spec.NAME}: Hi! Walk on words, then step on SEND."
+
+
+def dice_name(slot, n):
+    return f"d{slot}_{n}"
+
+
 def build(q):
     m = Map()
     H = len(q["c"])
+    live = [t for t in TOPICS if t != "more"]          # topics that can be spoken
+    dice = sorted({(s, len(sl)) for t in live
+                   for s, sl in enumerate(spec.TOPICS[t]["say"][:MAX_SLOTS], start=1)})
     for k, t in enumerate(TOPICS):
         m.prop(f"s_{t}", "number", int(q["b"][k]))
     for j in range(H):
         m.prop(f"h{j + 1}", "number", int(q["c"][j]))
     for n in ("best", "idx", "last"):
         m.prop(n, "number", 0)
-    for s in range(1, MAX_SLOTS + 1):
-        m.prop(f"r{s}", "number", 0)
-    for s in range(1, MAX_SLOTS + 1):
-        m.prop(f"part{s}", "text", "")
+    for s_, n in dice:
+        m.prop(dice_name(s_, n), "number", 0)
+    for s_ in range(1, MAX_SLOTS + 1):
+        m.prop(f"part{s_}", "text", "")
     m.prop("said", "text", "")
     m.prop("player", "text", "")
 
-    # Screens.
-    m.add("You said", "text", {"on": "channel", "channel": "said"},
-          [["settext", ["join", [txt("You:"), getp("said")]]]], "screen", text="You: (walk on words)")
-    m.add("Gizmo speech", "text", {"on": "channel", "channel": "speak"},
+    # Screens: a Text device's name is the text it starts with.
+    m.add(SAID_TEXT, "text", {"on": "channel", "channel": "said"},
+          [["settext", ["join", [txt("You:"), getp("said")]]]], "screen", screen="said")
+    m.add(speech_text(), "text", {"on": "channel", "channel": "speak"},
           [["settext", ["join", [txt(spec.NAME + ": "), getp("part1"), getp("part2"), getp("part3")]]]],
-          "screen", text=spec.NAME + ": Hi! Walk on words, then step on SEND.")
+          "screen", screen="speech")
 
     # Word tiles.
     for v, tile in enumerate(TILES):
@@ -396,7 +413,7 @@ def build(q):
 
     # The brain: everything SEND sets off, in order.
     brain = [setp("player", ["pname"])]
-    for j in range(H):                                     # relu
+    for j in range(H):                                     # ReLU
         h = f"h{j + 1}"
         brain.append(["if", ["cmp", "<", getp(h), num(0)], [setp(h, num(0))]])
     for j in range(H):                                     # hidden -> topics
@@ -404,56 +421,60 @@ def build(q):
             if q["V"][j, k]:
                 brain.append(add(f"s_{TOPICS[k]}", ["ar", "*", getp(f"h{j + 1}"), num(q["V"][j, k])]))
     brain += [setp("best", getp(f"s_{TOPICS[0]}")), setp("idx", num(0))]
-    for k in range(1, K):                                  # argmax
+    for k in range(1, K):                                  # pick the highest score
         brain.append(["if", ["cmp", ">", getp(f"s_{TOPICS[k]}"), getp("best")],
                       [setp("best", getp(f"s_{TOPICS[k]}")), setp("idx", num(k))]])
     more = TOPICS.index("more")
     brain.append(["if", eq(getp("idx"), num(more)), [setp("idx", getp("last"))]])
     brain.append(setp("last", getp("idx")))
-    for s in range(1, MAX_SLOTS + 1):                     # dice and blank parts
-        brain += [setp(f"r{s}", ["rand", 1, ROLL_MAX]), setp(f"part{s}", txt(""))]
+    # Dice: d<slot>_<n> = topic*100 + a random choice 1..n. Each answer then needs one compare,
+    # and no remainder block (the live test found it kills the whole program).
+    for s_, n in dice:
+        brain.append(setp(dice_name(s_, n), ["ar", "+", ["rand", num(1), num(n)],
+                                              ["ar", "*", getp("idx"), num(100)]]))
+    for s_ in range(1, MAX_SLOTS + 1):
+        brain.append(setp(f"part{s_}", txt("")))
     for k, t in enumerate(TOPICS):                         # reset for the next sentence
         brain.append(setp(f"s_{t}", num(q["b"][k])))
     for j in range(H):
         brain.append(setp(f"h{j + 1}", num(q["c"][j])))
     brain += [setp("said", txt("")), bc("say"), bc("speak")]
-    n_brain = m.chain("SEND", {"on": "triggered"}, brain, "tile", label="SEND")
+    n_brain = m.chain("Tile SEND", "Brain", {"on": "triggered"}, brain, "tile", label="SEND")
 
-    m.add("Tile CLEAR", "trigger", {"on": "triggered"}, [bc("clear")], "tile", label="CLEAR")
     clear = [setp(f"s_{t}", num(q["b"][k])) for k, t in enumerate(TOPICS)]
     clear += [setp(f"h{j + 1}", num(q["c"][j])) for j in range(H)]
     clear += [setp("said", txt("")), bc("said")]
-    m.chain("Clear", {"on": "channel", "channel": "clear"}, clear, "brain")
+    m.chain("Tile CLEAR", "Clear", {"on": "triggered"}, clear, "tile", label="CLEAR")
 
-    # Answers: unit = one option of one slot of one topic.
+    # Answers: one compare per choice, packed full, all on channel "say".
     units = []
-    for k, t in enumerate(TOPICS):
-        for s, slot in enumerate(spec.TOPICS[t]["say"][:MAX_SLOTS], start=1):
-            n = len(slot)
+    for t in live:
+        k = TOPICS.index(t)
+        for s_, slot in enumerate(spec.TOPICS[t]["say"][:MAX_SLOTS], start=1):
             for i, opt in enumerate(slot):
-                body = setp(f"part{s}", text_expr(opt))
-                if n == 1:
-                    units.append((k, body))
-                else:
-                    cond = eq(["ar", "%", getp(f"r{s}"), num(n)], num(i))
-                    units.append((k, ["if", cond, [body]]))
-    n_say = m.pack("Say", {"on": "channel", "channel": "say"}, units, "brain")
-    m.lifecycle = True
+                if not opt:
+                    continue                               # empty choice: part stays ""
+                units.append(["if", eq(getp(dice_name(s_, len(slot))), num(k * 100 + i + 1)),
+                              [setp(f"part{s_}", text_expr(opt))]])
+    n_say = m.pack("Answers", "say", units)
     return {"name": spec.NAME, "properties": m.props, "devices": m.devices, "tiles": TILES,
-            "topics": TOPICS, "hidden": H, "n_brain": n_brain, "n_say": n_say}
+            "topics": TOPICS, "hidden": H, "n_brain": n_brain, "n_say": n_say,
+            "said_text": SAID_TEXT, "speech_text": speech_text()}
 
 
 def memory(mp):
+    """Memory, using the costs the live editor shows."""
     trig = sum(1 for d in mp["devices"] if d["kind"] == "trigger")
-    texts = sum(1 for d in mp["devices"] if d["kind"] == "text") + len(mp["tiles"]) + 2  # + tile labels
+    labels = sum(1 for d in mp["devices"] if d["role"] == "tile")          # one word label per tile
+    texts = sum(1 for d in mp["devices"] if d["kind"] == "text") + labels
     code = sum(1 for d in mp["devices"] if d["blocks"])
     total = (code * MEM["code"] + trig * MEM["trigger"] + texts * MEM["text"]
-             + len(mp["properties"]) * MEM["property"] + MEM["lifecycle"])
-    tiles = sum(1 for d in mp["devices"] if d["role"] == "tile" and d["name"] != "SEND")
-    brain = sum(1 for d in mp["devices"] if d["blocks"] and not d["name"].startswith("Say")
-                and (d["role"] == "brain" or d["name"] == "SEND"))
+             + len(mp["properties"]) * MEM["property"])
+    tiles = sum(1 for d in mp["devices"] if d["role"] == "tile" and d["settings"].get("label") not in ("SEND", "CLEAR"))
+    say = sum(1 for d in mp["devices"] if d["name"].startswith("Answers"))
+    brain = code - tiles - say - sum(1 for d in mp["devices"] if d["role"] == "screen")
     return dict(programs=code, triggers=trig, texts=texts, properties=len(mp["properties"]), total=total,
-                tiles=tiles, brain=brain)
+                tiles=tiles, brain=brain, say=say)
 
 
 # ------------------------------------------------------------------ simulator
@@ -483,11 +504,11 @@ class Sim:
         if op == "getp": return self.p[e[1]]
         if op == "pname": return self.player
         if op == "join": return "".join(str(self.ev(x)) for x in e[1])
-        if op == "rand": return self.rng.randint(e[1], e[2])
+        if op == "rand": return self.rng.randint(self.ev(e[1]), self.ev(e[2]))
         a, b = self.ev(e[2]), self.ev(e[3])
         if op == "ar":
             assert isinstance(a, int) and isinstance(b, int)
-            return {"+": a + b, "-": a - b, "*": a * b, "%": a % b if b else 0}[e[1]]
+            return {"+": a + b, "-": a - b, "*": a * b}[e[1]]
         if op == "cmp":
             assert type(a) is type(b), "Compare needs matching types"
             return {">": a > b, "<": a < b, "=": a == b}[e[1]]
@@ -529,9 +550,9 @@ class Sim:
         for w in words.split():
             if w.upper() in (t.upper() for t in TILES):
                 self.step_on(w)
-        heard = self.text["You said"]
+        heard = self.text[self.mp["said_text"]]
         self.step_on("send")
-        return heard, self.text["Gizmo speech"]
+        return heard, self.text[self.mp["speech_text"]]
 
 
 # ------------------------------------------------------------------ build sheet
@@ -542,7 +563,7 @@ def show(e):
     if op == "getp": return f"(get property {e[1]})"
     if op == "pname": return "(triggering player's name)"
     if op == "join": return "(create text with " + ", ".join(show(x) for x in e[1]) + ")"
-    if op == "rand": return f"(random integer from {e[1]} to {e[2]})"
+    if op == "rand": return f"(random integer from {show(e[1])} to {show(e[2])})"
     if op == "ar":
         if e[1] == "%":
             return f"(remainder of {show(e[2])} ÷ {show(e[3])})"
@@ -563,73 +584,87 @@ def show_stmts(stmts, ind=1):
     return out
 
 
-def write_sheet(mp, acc, mem, transcript):
+def write_sheet(mp, acc, test, mem, transcript, pages):
     L = []
     w = L.append
     devs = mp["devices"]
+    pieces = [d["cost"] for d in devs if d["blocks"]]
     w("# Gizmo build sheet\n")
     w("Generated by `map/compile.py`. Do not edit by hand: change `map/gizmo-brain.txt` and re-run.\n")
-    w(f"- **{mem['programs']} block code programs**, the largest {max(d['cost'] for d in devs)} blocks "
-      f"(Gimkit's cap is about {BLOCK_LIMIT}), {sum(d['cost'] for d in devs)} blocks in all")
+    w(f"- **{mem['programs']} block codes**, the biggest {max(pieces)} pieces (Gimkit's hard cap is {BLOCK_LIMIT}: "
+      f"over it, the editor silently throws the edit away), {sum(pieces)} pieces in all")
     w(f"- **{mem['properties']} properties** (Gimkit allows about 128)")
-    w(f"- Neural network: {len(mp['tiles'])} word inputs, {mp['hidden']} hidden neurons, "
-      f"{len(mp['topics'])} topics. It picks the right topic for **{acc:.0%}** of its training "
-      "sentences using only whole numbers")
-    w(f"- Knowledge: {sum(len(sl) for t in spec.TOPICS.values() for sl in t['say'])} answer pieces making "
-      f"{distinct_replies()} different replies")
-    w(f"- Memory estimate: **{mem['total']:,} of {MEM_CAP:,}** ({mem['total'] / MEM_CAP:.0%}), using community figures "
-      f"of {MEM['code']} per block code program and {MEM['trigger']} per device. Check the memory bar as you build.\n")
+    w(f"- Neural network: {len(mp['tiles'])} word tiles in, {mp['hidden']} hidden neurons, "
+      f"{len(mp['topics'])} topics out, whole numbers only. Right on **{acc:.0%}** of its training sentences "
+      f"and **{test:.0%}** of sentences it never saw")
+    w(f"- Knowledge: {sum(len([o for o in sl if o]) for t in spec.TOPICS.values() for sl in t['say'])} answer "
+      f"choices making {distinct_replies():,} different replies")
+    w(f"- Memory: about **{mem['total']:,} of {MEM_CAP:,} ({mem['total'] / MEM_CAP:.0%})** "
+      f"using the editor's own costs: {MEM['code']} per block code, {MEM['trigger']} per Trigger, "
+      f"{MEM['text']} per Text, {MEM['property']} per Property. Terrain and decorations come on top.\n")
+
+    w("## Build it with gimkit-creative-sdk (recommended)\n")
+    w("Use the SDK's `live-test-fixes` branch. The build is split into pages, because the SDK clicks at screen "
+      "positions and only one screen of devices fits at a time:\n")
+    for i, pg in enumerate(pages, 1):
+        w(f"{i}. `map/build/{pg}`")
+    w("\nFor each page: set the editor zoom to 0.3, pan to an **empty** part of the map, then run "
+      "`GKC_CDP_PORT=9222 node src/cli.mjs run <page>` from the SDK folder, and don't pan until it finishes. "
+      "Put the brain page in a walled-off area players can't reach, and the player area pages where players will walk. "
+      "`gkc check` on a single page warns about properties and channels that live on other pages; that's expected.\n")
+    w("Before building, you can prove the whole map works in the SDK's own simulator:\n")
+    w("```bash\nGKC_SDK=/path/to/gimkit-creative-sdk python3 map/check_sdk.py\n```\n")
 
     w("## How it fits together\n")
     w("```text")
-    w("Tile (player walks on it)  -> adds its weights to s_* and h*, adds the word to 'said' -> broadcast said")
-    w("SEND (player walks on it)  -> remembers the player's name, then the brain runs:")
-    w(f"   SEND, SEND 2 ... SEND {mp['n_brain']}   hidden layer, pick the winning topic, MORE, dice, reset")
-    w("   -> broadcast say    all Say programs run; only the winning topic's answers match")
-    w("   -> broadcast speak  the speech Text device shows part1 + part2 + part3")
-    w("CLEAR                      -> broadcast clear -> scores reset, sentence wiped")
+    w("Tile (player walks on it) -> adds its weights to s_* and h*, adds the word to 'said' -> broadcast said")
+    w(f"SEND (player walks on it) -> saves the player's name, then the brain runs in order:")
+    w(f"   Tile SEND, Brain 2 ... Brain {mp['n_brain']}: hidden layer (ReLU), pick the highest score, MORE,")
+    w("   dice (d<part>_<n> = topic x 100 + random 1..n), reset the scores")
+    w("   -> broadcast say     every Answers program runs; each answer is one compare against a dice value")
+    w("   -> broadcast speak   the speech Text shows part1 + part2 + part3")
+    w("CLEAR -> resets the scores and wipes the sentence")
     w("```\n")
+    w("Broadcasts are queued first-in first-out and Triggers on one channel all run (checked live), "
+      "so the steps happen in order. No program uses the remainder block, which kills a whole program in "
+      "live Gimkit.\n")
 
     w("## Gimkit settings that matter\n")
-    w("- **Every Trigger:** *Max Triggers* unlimited, *Trigger Delay* 0, active at game start. "
-      "Its blocks go in the Trigger's block code, which runs whenever the trigger fires.")
-    w("- **Brain triggers** (SEND 2+, Clear, Say): set *Trigger when receiving on channel* to the channel listed. "
-      "Put them in a sealed room so no player can touch them, and turn *Visible In-Game* off.")
-    w("- **Tile triggers:** *Visible In-Game* on, with a Text device on top showing the word. "
-      "**Leave a gap between tiles**: touching a tile says its word.")
-    w("- **Text devices:** blocks run when receiving the listed channel and use *Set Text*.")
-    w("- **Properties:** all Global. Set the defaults below; the brain resets scores itself after every answer.")
-    w("- **Lifecycle:** on *Game Start*, transmit on channel `clear`, so every score starts at its default.\n")
+    w("- **Brain and Answers Triggers:** *Trigger when receiving on* = the channel listed, *Visible In-Game* = No. "
+      "Their blocks go in the Trigger's \"When triggered\" block code.")
+    w("- **Tile Triggers:** *Visible In-Game* = Yes, with a Text device under each one showing its word. "
+      "Leave gaps between tiles, because touching a tile says its word.")
+    w("- **Text devices:** the block code is \"When receiving on channel\" with Set Text.")
+    w("- **Properties:** all Global, with the defaults below. The brain resets the scores after every answer.")
+    w("- Optional: a Lifecycle device that transmits `clear` on Game Start, in case a default doesn't stick.\n")
 
     w("## 1. Properties\n")
     w("| Name | Type | Default | What it is |\n| --- | --- | --- | --- |")
     for p in mp["properties"]:
         n = p["name"]
-        what = ("topic score (default = the neuron's bias)" if n.startswith("s_") else
+        what = ("topic score (default = its bias)" if n.startswith("s_") else
                 "hidden neuron (default = its bias)" if re.fullmatch(r"h\d+", n) else
+                "dice for reply part " + n[1] + " with " + n.split("_")[1] + " choices" if re.fullmatch(r"d\d_\d+", n) else
                 {"best": "highest score so far", "idx": "winning topic number", "last": "last topic, for MORE",
-                 "said": "the sentence so far", "player": "who stepped on SEND"}.get(n,
-                "dice roll for reply part" if n.startswith("r") else "piece of the reply"))
+                 "said": "the sentence so far", "player": "who stepped on SEND"}.get(n, "piece of the reply"))
         d = json.dumps(p["default"]) if p["type"] == "text" else p["default"]
         w(f"| `{n}` | {'Number' if p['type'] == 'number' else 'Text'} | {d} | {what} |")
-    w("\nTopic numbers (for `idx`): " + ", ".join(f"{i} {t}" for i, t in enumerate(mp["topics"])) + "\n")
+    w("\nTopic numbers (`idx`): " + ", ".join(f"{i} {t}" for i, t in enumerate(mp["topics"])) + "\n")
 
     def dev(d):
         kind = "Text device" if d["kind"] == "text" else "Trigger"
         e = d["event"]
         when = ("fires when a player walks in" if e["on"] == "triggered"
-                else f"Trigger when receiving on channel: **{e['channel']}**" if d["kind"] == "trigger"
-                else f"runs when receiving on channel **{e['channel']}**")
+                else f"Trigger when receiving on: **{e['channel']}**" if d["kind"] == "trigger"
+                else f"block code: when receiving on channel **{e['channel']}**")
         w(f"### {d['name']}\n")
-        extra = f", label **{d['settings']['label']}**" if d["settings"].get("label") else ""
-        extra += f", starting text \"{d['settings']['text']}\"" if d["settings"].get("text") else ""
-        w(f"{kind}, {when}{extra}. {d['cost']} blocks.\n")
+        extra = f", word label **{d['settings']['label']}**" if d["settings"].get("label") else ""
+        w(f"{kind}, {when}{extra}. {d['cost']} pieces.\n")
         w("```text")
         L.extend(show_stmts(d["blocks"], 0))
         w("```\n")
 
-    sections = [("2. Screens", "screen"), ("3. Word tiles", "tile"), ("4. Brain", "brain")]
-    for title, role in sections:
+    for title, role in [("2. Screens", "screen"), ("3. Tiles", "tile"), ("4. Brain and answers (hidden)", "brain")]:
         w(f"## {title}\n")
         for d in devs:
             if d["role"] == role:
@@ -651,7 +686,7 @@ def meter(mem, mp):
     pct = used / MEM_CAP
     bar = "#" * round(pct * 40) + "." * (40 - round(pct * 40))
     left = MEM_CAP - used
-    say = [d for d in mp["devices"] if d["name"].startswith("Say")]
+    say = [d for d in mp["devices"] if d["name"].startswith("Answers")]
     pieces = sum(len(sl) for t in spec.TOPICS.values() for sl in t["say"])
     per_prog = pieces / max(len(say), 1)                 # answer pieces per Say program
     per_piece = (MEM["code"] + MEM["trigger"]) / per_prog
@@ -693,7 +728,8 @@ def main():
             assert reply.strip() != spec.NAME + ":", (mode, s, "empty reply")
     for t in TOPICS:
         for sl in spec.TOPICS[t]["say"]:
-            assert ROLL_MAX % len(sl) == 0, (t, "a slot can hold at most 20 options")
+            if len(sl) > MAX_OPTIONS:
+                sys.exit(f"topic {t!r}: a say: line can hold at most {MAX_OPTIONS} choices")
     longest = 0
     for t in TOPICS:
         slots = spec.TOPICS[t]["say"][:MAX_SLOTS]
@@ -709,11 +745,16 @@ def main():
     print(transcript)
     mem = memory(mp)
     meter(mem, mp)
+    with open(os.path.join(OUT, "weights.json"), "w") as f:
+        json.dump({k: v.tolist() for k, v in q.items()}, f)
     with open(os.path.join(OUT, "gizmo.json"), "w") as f:
         json.dump(mp, f, indent=1)
     with open(os.path.join(OUT, "transcript.txt"), "w") as f:
         f.write(transcript)
-    write_sheet(mp, acc, mem, transcript)
+    import sdk_build
+    pages = sdk_build.write(mp, os.path.join(HERE, "build"))
+    print(f"SDK build scripts: map/build/ ({len(pages)} pages + simulate.gkc)")
+    write_sheet(mp, acc, test, mem, transcript, pages)
     with open(os.path.join(HERE, "preview_template.html")) as f:
         page = f.read()
     with open(os.path.join(HERE, "preview.html"), "w") as f:

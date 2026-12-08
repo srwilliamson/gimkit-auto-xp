@@ -1,0 +1,2751 @@
+# Gizmo, whole map in one script, for `gkc simulate` ONLY (positions overlap: do not run).
+# Each tile also receives tap-<word> so the simulator can step on it with --fire.
+
+property s_greet = 1274
+property s_how_are_you = 805
+property s_happy = 882
+property s_sad = 1261
+property s_who = 925
+property s_creator = 736
+property s_help = 658
+property s_more = 899
+property s_why = 634
+property s_yes = 656
+property s_no = 902
+property s_joke = 59
+property s_fact = 895
+property s_riddle = 895
+property s_idea = 1269
+property s_game = 969
+property s_like = 93
+property s_cool = 561
+property s_dumb = 688
+property s_friend = 586
+property s_thanks = 894
+property s_bye = 1366
+property s_door = 1036
+property s_shop = 744
+property s_timer = 698
+property s_parkour = 1014
+property s_quiz = 895
+property s_wire = 895
+property s_channel = 1023
+property s_button = 895
+property s_barrier = 895
+property s_teleport = 895
+property s_trigger = 895
+property s_counter = 895
+property s_zone = 895
+property s_enemy = 895
+property s_checkpoint = 977
+property s_property = 330
+property s_code = 958
+property s_item = 895
+property s_win = 895
+property s_money = 895
+property s_unknown = 1055
+property s_school = 582
+property s_pets = 499
+property s_food = 763
+property s_music = 211
+property s_games = 0
+property s_my_name = 1383
+property s_age = 752
+property s_me_cool = 984
+property s_story = 902
+property s_popup = 895
+property s_team = 895
+property s_npc = 530
+property s_trap = 971
+property h1 = 30
+property h2 = 20
+property h3 = 17
+property h4 = 23
+property h5 = 25
+property h6 = 12
+property best = 0
+property idx = 0
+property last = 0
+property d1_2 = 0
+property d1_3 = 0
+property d1_4 = 0
+property d1_5 = 0
+property d1_16 = 0
+property d1_24 = 0
+property d2_2 = 0
+property d2_3 = 0
+property d2_4 = 0
+property d2_5 = 0
+property d2_6 = 0
+property d2_7 = 0
+property d2_23 = 0
+property d2_24 = 0
+property d3_3 = 0
+property d3_5 = 0
+property part1 = "" type Text
+property part2 = "" type Text
+property part3 = "" type Text
+property said = "" type Text
+property player = "" type Text
+text "You: (walk on words)"
+text "Gizmo: Hi! Walk on words, then step on SEND."
+trigger "Tile HI" receives tap-hi
+trigger "Tile BYE" receives tap-bye
+trigger "Tile THANKS" receives tap-thanks
+trigger "Tile HOW" receives tap-how
+trigger "Tile WHAT" receives tap-what
+trigger "Tile WHY" receives tap-why
+trigger "Tile WHO" receives tap-who
+trigger "Tile YOU" receives tap-you
+trigger "Tile I" receives tap-i
+trigger "Tile ARE" receives tap-are
+trigger "Tile NOT" receives tap-not
+trigger "Tile LIKE" receives tap-like
+trigger "Tile MAKE" receives tap-make
+trigger "Tile MORE" receives tap-more
+trigger "Tile YES" receives tap-yes
+trigger "Tile NO" receives tap-no
+trigger "Tile HELP" receives tap-help
+trigger "Tile GAME" receives tap-game
+trigger "Tile JOKE" receives tap-joke
+trigger "Tile FACT" receives tap-fact
+trigger "Tile RIDDLE" receives tap-riddle
+trigger "Tile IDEA" receives tap-idea
+trigger "Tile HAPPY" receives tap-happy
+trigger "Tile SAD" receives tap-sad
+trigger "Tile COOL" receives tap-cool
+trigger "Tile DUMB" receives tap-dumb
+trigger "Tile FRIEND" receives tap-friend
+trigger "Tile DOOR" receives tap-door
+trigger "Tile SHOP" receives tap-shop
+trigger "Tile TIMER" receives tap-timer
+trigger "Tile PARKOUR" receives tap-parkour
+trigger "Tile QUIZ" receives tap-quiz
+trigger "Tile WIRE" receives tap-wire
+trigger "Tile CHANNEL" receives tap-channel
+trigger "Tile BUTTON" receives tap-button
+trigger "Tile BARRIER" receives tap-barrier
+trigger "Tile TELEPORT" receives tap-teleport
+trigger "Tile TRIGGER" receives tap-trigger
+trigger "Tile COUNTER" receives tap-counter
+trigger "Tile ZONE" receives tap-zone
+trigger "Tile ENEMY" receives tap-enemy
+trigger "Tile CHECKPOINT" receives tap-checkpoint
+trigger "Tile PROPERTY" receives tap-property
+trigger "Tile CODE" receives tap-code
+trigger "Tile ITEM" receives tap-item
+trigger "Tile WIN" receives tap-win
+trigger "Tile MONEY" receives tap-money
+trigger "Tile SCHOOL" receives tap-school
+trigger "Tile PET" receives tap-pet
+trigger "Tile FOOD" receives tap-food
+trigger "Tile MUSIC" receives tap-music
+trigger "Tile PLAY" receives tap-play
+trigger "Tile NAME" receives tap-name
+trigger "Tile OLD" receives tap-old
+trigger "Tile STORY" receives tap-story
+trigger "Tile POPUP" receives tap-popup
+trigger "Tile TEAM" receives tap-team
+trigger "Tile NPC" receives tap-npc
+trigger "Tile TRAP" receives tap-trap
+trigger "Tile SEND" receives tap-send
+trigger "Brain 2" receives brain-2 hidden
+trigger "Brain 3" receives brain-3 hidden
+trigger "Brain 4" receives brain-4 hidden
+trigger "Brain 5" receives brain-5 hidden
+trigger "Brain 6" receives brain-6 hidden
+trigger "Brain 7" receives brain-7 hidden
+trigger "Brain 8" receives brain-8 hidden
+trigger "Brain 9" receives brain-9 hidden
+trigger "Brain 10" receives brain-10 hidden
+trigger "Brain 11" receives brain-11 hidden
+trigger "Brain 12" receives brain-12 hidden
+trigger "Brain 13" receives brain-13 hidden
+trigger "Brain 14" receives brain-14 hidden
+trigger "Brain 15" receives brain-15 hidden
+trigger "Brain 16" receives brain-16 hidden
+trigger "Brain 17" receives brain-17 hidden
+trigger "Brain 18" receives brain-18 hidden
+trigger "Brain 19" receives brain-19 hidden
+trigger "Brain 20" receives brain-20 hidden
+trigger "Brain 21" receives brain-21 hidden
+trigger "Brain 22" receives brain-22 hidden
+trigger "Brain 23" receives brain-23 hidden
+trigger "Brain 24" receives brain-24 hidden
+trigger "Brain 25" receives brain-25 hidden
+trigger "Brain 26" receives brain-26 hidden
+trigger "Brain 27" receives brain-27 hidden
+trigger "Brain 28" receives brain-28 hidden
+trigger "Tile CLEAR" receives tap-clear
+trigger "Clear 2" receives clear-2 hidden
+trigger "Clear 3" receives clear-3 hidden
+trigger "Answers 1" receives say hidden
+trigger "Answers 2" receives say hidden
+trigger "Answers 3" receives say hidden
+trigger "Answers 4" receives say hidden
+trigger "Answers 5" receives say hidden
+trigger "Answers 6" receives say hidden
+trigger "Answers 7" receives say hidden
+trigger "Answers 8" receives say hidden
+trigger "Answers 9" receives say hidden
+trigger "Answers 10" receives say hidden
+trigger "Answers 11" receives say hidden
+trigger "Answers 12" receives say hidden
+trigger "Answers 13" receives say hidden
+trigger "Answers 14" receives say hidden
+trigger "Answers 15" receives say hidden
+trigger "Answers 16" receives say hidden
+trigger "Answers 17" receives say hidden
+trigger "Answers 18" receives say hidden
+trigger "Answers 19" receives say hidden
+trigger "Answers 20" receives say hidden
+trigger "Answers 21" receives say hidden
+trigger "Answers 22" receives say hidden
+trigger "Answers 23" receives say hidden
+trigger "Answers 24" receives say hidden
+trigger "Answers 25" receives say hidden
+trigger "Answers 26" receives say hidden
+trigger "Answers 27" receives say hidden
+trigger "Answers 28" receives say hidden
+trigger "Answers 29" receives say hidden
+trigger "Answers 30" receives say hidden
+trigger "Answers 31" receives say hidden
+trigger "Answers 32" receives say hidden
+trigger "Answers 33" receives say hidden
+trigger "Answers 34" receives say hidden
+trigger "Answers 35" receives say hidden
+trigger "Answers 36" receives say hidden
+trigger "Answers 37" receives say hidden
+trigger "Answers 38" receives say hidden
+trigger "Answers 39" receives say hidden
+trigger "Answers 40" receives say hidden
+trigger "Answers 41" receives say hidden
+trigger "Answers 42" receives say hidden
+trigger "Answers 43" receives say hidden
+trigger "Answers 44" receives say hidden
+trigger "Answers 45" receives say hidden
+trigger "Answers 46" receives say hidden
+trigger "Answers 47" receives say hidden
+trigger "Answers 48" receives say hidden
+trigger "Answers 49" receives say hidden
+trigger "Answers 50" receives say hidden
+trigger "Answers 51" receives say hidden
+trigger "Answers 52" receives say hidden
+trigger "Answers 53" receives say hidden
+
+blocks "You: (walk on words)" on said {
+  text = "You:" + {said}
+}
+
+blocks "Gizmo: Hi! Walk on words, then step on SEND." on speak {
+  text = "Gizmo: " + {part1} + {part2} + {part3}
+}
+
+blocks "Tile HI" when triggered {
+  property h1 = {h1} + -30
+  property said = {said} + " hi"
+  broadcast "said"
+}
+
+blocks "Tile BYE" when triggered {
+  property h5 = {h5} + -23
+  property said = {said} + " bye"
+  broadcast "said"
+}
+
+blocks "Tile THANKS" when triggered {
+  property s_thanks = {s_thanks} + 188
+  property h2 = {h2} + 1
+  property said = {said} + " thanks"
+  broadcast "said"
+}
+
+blocks "Tile HOW" when triggered {
+  property s_how_are_you = {s_how_are_you} + 35
+  property s_who = {s_who} + -25
+  property s_more = {s_more} + -9
+  property s_timer = {s_timer} + 29
+  property s_unknown = {s_unknown} + -5
+  property s_trap = {s_trap} + 6
+  property h1 = {h1} + 5
+  property said = {said} + " how"
+  broadcast "said"
+}
+
+blocks "Tile WHAT" when triggered {
+  property s_unknown = {s_unknown} + 6
+  property h1 = {h1} + -5
+  property h3 = {h3} + 2
+  property said = {said} + " what"
+  broadcast "said"
+}
+
+blocks "Tile WHY" when triggered {
+  property s_why = {s_why} + 82
+  property h3 = {h3} + 15
+  property said = {said} + " why"
+  broadcast "said"
+}
+
+blocks "Tile WHO" when triggered {
+  property h2 = {h2} + -12
+  property h3 = {h3} + 2
+  property said = {said} + " who"
+  broadcast "said"
+}
+
+blocks "Tile YOU" when triggered {
+  property h1 = {h1} + 2
+  property h2 = {h2} + -8
+  property h4 = {h4} + 7
+  property h5 = {h5} + 8
+  property said = {said} + " you"
+  broadcast "said"
+}
+
+blocks "Tile I" when triggered {
+  property h1 = {h1} + -12
+  property h2 = {h2} + -1
+  property h3 = {h3} + -1
+  property h5 = {h5} + 2
+  property said = {said} + " i"
+  broadcast "said"
+}
+
+blocks "Tile ARE" when triggered {
+  property s_how_are_you = {s_how_are_you} + 19
+  property h1 = {h1} + 1
+  property h3 = {h3} + -3
+  property h4 = {h4} + 4
+  property said = {said} + " are"
+  broadcast "said"
+}
+
+blocks "Tile NOT" when triggered {
+  property h2 = {h2} + 9
+  property h3 = {h3} + 4
+  property h6 = {h6} + -12
+  property said = {said} + " not"
+  broadcast "said"
+}
+
+blocks "Tile LIKE" when triggered {
+  property h1 = {h1} + 16
+  property h2 = {h2} + 9
+  property h4 = {h4} + 1
+  property h5 = {h5} + 3
+  property h6 = {h6} + 1
+  property said = {said} + " like"
+  broadcast "said"
+}
+
+blocks "Tile MAKE" when triggered {
+  property s_creator = {s_creator} + 7
+  property s_help = {s_help} + -12
+  property s_game = {s_game} + 9
+  property s_trap = {s_trap} + 2
+  property h3 = {h3} + 4
+  property h4 = {h4} + -2
+  property h5 = {h5} + -1
+  property said = {said} + " make"
+  broadcast "said"
+}
+
+blocks "Tile MORE" when triggered {
+  property s_more = {s_more} + 170
+  property h1 = {h1} + 2
+  property h2 = {h2} + -4
+  property said = {said} + " more"
+  broadcast "said"
+}
+
+blocks "Tile YES" when triggered {
+  property h1 = {h1} + 10
+  property h4 = {h4} + -12
+  property said = {said} + " yes"
+  broadcast "said"
+}
+
+blocks "Tile NO" when triggered {
+  property s_no = {s_no} + 205
+  property said = {said} + " no"
+  broadcast "said"
+}
+
+blocks "Tile HELP" when triggered {
+  property s_help = {s_help} + 63
+  property s_unknown = {s_unknown} + -4
+  property h1 = {h1} + -3
+  property h3 = {h3} + 7
+  property h4 = {h4} + -1
+  property h5 = {h5} + 1
+  property said = {said} + " help"
+  broadcast "said"
+}
+
+blocks "Tile GAME" when triggered {
+  property s_game = {s_game} + 101
+  property s_unknown = {s_unknown} + -16
+  property h1 = {h1} + -1
+  property h4 = {h4} + 4
+  property said = {said} + " game"
+  broadcast "said"
+}
+
+blocks "Tile JOKE" when triggered {
+  property h5 = {h5} + 26
+  property said = {said} + " joke"
+  broadcast "said"
+}
+
+blocks "Tile FACT" when triggered {
+  property s_fact = {s_fact} + 192
+  property said = {said} + " fact"
+  broadcast "said"
+}
+
+blocks "Tile RIDDLE" when triggered {
+  property s_riddle = {s_riddle} + 179
+  property said = {said} + " riddle"
+  broadcast "said"
+}
+
+blocks "Tile IDEA" when triggered {
+  property h4 = {h4} + -19
+  property said = {said} + " idea"
+  broadcast "said"
+}
+
+blocks "Tile HAPPY" when triggered {
+  property h3 = {h3} + -14
+  property said = {said} + " happy"
+  broadcast "said"
+}
+
+blocks "Tile SAD" when triggered {
+  property h3 = {h3} + -21
+  property h6 = {h6} + -12
+  property said = {said} + " sad"
+  broadcast "said"
+}
+
+blocks "Tile COOL" when triggered {
+  property h3 = {h3} + -9
+  property h5 = {h5} + 11
+  property said = {said} + " cool"
+  broadcast "said"
+}
+
+blocks "Tile DUMB" when triggered {
+  property h5 = {h5} + 3
+  property h6 = {h6} + -12
+  property said = {said} + " dumb"
+  broadcast "said"
+}
+
+blocks "Tile FRIEND" when triggered {
+  property s_friend = {s_friend} + 127
+  property h5 = {h5} + 7
+  property said = {said} + " friend"
+  broadcast "said"
+}
+
+blocks "Tile DOOR" when triggered {
+  property s_door = {s_door} + 116
+  property h6 = {h6} + -9
+  property said = {said} + " door"
+  broadcast "said"
+}
+
+blocks "Tile SHOP" when triggered {
+  property s_shop = {s_shop} + 128
+  property h6 = {h6} + 8
+  property said = {said} + " shop"
+  broadcast "said"
+}
+
+blocks "Tile TIMER" when triggered {
+  property s_timer = {s_timer} + 70
+  property h4 = {h4} + 11
+  property said = {said} + " timer"
+  broadcast "said"
+}
+
+blocks "Tile PARKOUR" when triggered {
+  property s_parkour = {s_parkour} + 193
+  property said = {said} + " parkour"
+  broadcast "said"
+}
+
+blocks "Tile QUIZ" when triggered {
+  property s_quiz = {s_quiz} + 200
+  property said = {said} + " quiz"
+  broadcast "said"
+}
+
+blocks "Tile WIRE" when triggered {
+  property s_wire = {s_wire} + 188
+  property said = {said} + " wire"
+  broadcast "said"
+}
+
+blocks "Tile CHANNEL" when triggered {
+  property h5 = {h5} + -10
+  property h6 = {h6} + 11
+  property said = {said} + " channel"
+  broadcast "said"
+}
+
+blocks "Tile BUTTON" when triggered {
+  property s_button = {s_button} + 182
+  property said = {said} + " button"
+  broadcast "said"
+}
+
+blocks "Tile BARRIER" when triggered {
+  property s_barrier = {s_barrier} + 192
+  property said = {said} + " barrier"
+  broadcast "said"
+}
+
+blocks "Tile TELEPORT" when triggered {
+  property s_teleport = {s_teleport} + 192
+  property said = {said} + " teleport"
+  broadcast "said"
+}
+
+blocks "Tile TRIGGER" when triggered {
+  property s_trigger = {s_trigger} + 188
+  property said = {said} + " trigger"
+  broadcast "said"
+}
+
+blocks "Tile COUNTER" when triggered {
+  property s_counter = {s_counter} + 203
+  property said = {said} + " counter"
+  broadcast "said"
+}
+
+blocks "Tile ZONE" when triggered {
+  property s_zone = {s_zone} + 175
+  property said = {said} + " zone"
+  broadcast "said"
+}
+
+blocks "Tile ENEMY" when triggered {
+  property s_enemy = {s_enemy} + 188
+  property said = {said} + " enemy"
+  broadcast "said"
+}
+
+blocks "Tile CHECKPOINT" when triggered {
+  property h2 = {h2} + 12
+  property h5 = {h5} + -9
+  property said = {said} + " checkpoint"
+  broadcast "said"
+}
+
+blocks "Tile PROPERTY" when triggered {
+  property h2 = {h2} + 23
+  property said = {said} + " property"
+  broadcast "said"
+}
+
+blocks "Tile CODE" when triggered {
+  property s_code = {s_code} + 218
+  property said = {said} + " code"
+  broadcast "said"
+}
+
+blocks "Tile ITEM" when triggered {
+  property s_item = {s_item} + 178
+  property said = {said} + " item"
+  broadcast "said"
+}
+
+blocks "Tile WIN" when triggered {
+  property s_win = {s_win} + 208
+  property said = {said} + " win"
+  broadcast "said"
+}
+
+blocks "Tile MONEY" when triggered {
+  property s_money = {s_money} + 182
+  property said = {said} + " money"
+  broadcast "said"
+}
+
+blocks "Tile SCHOOL" when triggered {
+  property h1 = {h1} + 24
+  property h5 = {h5} + -13
+  property said = {said} + " school"
+  broadcast "said"
+}
+
+blocks "Tile PET" when triggered {
+  property h6 = {h6} + 20
+  property said = {said} + " pet"
+  broadcast "said"
+}
+
+blocks "Tile FOOD" when triggered {
+  property s_food = {s_food} + 215
+  property said = {said} + " food"
+  broadcast "said"
+}
+
+blocks "Tile MUSIC" when triggered {
+  property h3 = {h3} + 27
+  property said = {said} + " music"
+  broadcast "said"
+}
+
+blocks "Tile PLAY" when triggered {
+  property h4 = {h4} + 18
+  property said = {said} + " play"
+  broadcast "said"
+}
+
+blocks "Tile NAME" when triggered {
+  property h1 = {h1} + -2
+  property h2 = {h2} + -10
+  property said = {said} + " name"
+  broadcast "said"
+}
+
+blocks "Tile OLD" when triggered {
+  property s_age = {s_age} + 224
+  property h2 = {h2} + 4
+  property said = {said} + " old"
+  broadcast "said"
+}
+
+blocks "Tile STORY" when triggered {
+  property s_story = {s_story} + 220
+  property said = {said} + " story"
+  broadcast "said"
+}
+
+blocks "Tile POPUP" when triggered {
+  property s_popup = {s_popup} + 193
+  property said = {said} + " popup"
+  broadcast "said"
+}
+
+blocks "Tile TEAM" when triggered {
+  property s_team = {s_team} + 192
+  property said = {said} + " team"
+  broadcast "said"
+}
+
+blocks "Tile NPC" when triggered {
+  property s_npc = {s_npc} + 79
+  property h2 = {h2} + 10
+  property h3 = {h3} + 9
+  property said = {said} + " npc"
+  broadcast "said"
+}
+
+blocks "Tile TRAP" when triggered {
+  property s_trap = {s_trap} + 175
+  property said = {said} + " trap"
+  broadcast "said"
+}
+
+blocks "Tile SEND" when triggered {
+  property player = player.name
+  if {h1} < 0 {
+    property h1 = 0
+  }
+  if {h2} < 0 {
+    property h2 = 0
+  }
+  if {h3} < 0 {
+    property h3 = 0
+  }
+  if {h4} < 0 {
+    property h4 = 0
+  }
+  if {h5} < 0 {
+    property h5 = 0
+  }
+  if {h6} < 0 {
+    property h6 = 0
+  }
+  property s_greet = {s_greet} + ({h1} * -21)
+  property s_how_are_you = {s_how_are_you} + ({h1} * 17)
+  broadcast "brain-2"
+}
+
+blocks "Brain 2" {
+  property s_creator = {s_creator} + ({h1} * 9)
+  property s_help = {s_help} + ({h1} * -6)
+  property s_yes = {s_yes} + ({h1} * 15)
+  property s_idea = {s_idea} + ({h1} * -2)
+  property s_game = {s_game} + ({h1} * -5)
+  property s_like = {s_like} + ({h1} * 21)
+  property s_cool = {s_cool} + ({h1} * 7)
+  broadcast "brain-3"
+}
+
+blocks "Brain 3" {
+  property s_code = {s_code} + ({h1} * -2)
+  property s_school = {s_school} + ({h1} * 19)
+  property s_my_name = {s_my_name} + ({h1} * -9)
+  property s_age = {s_age} + ({h1} * 3)
+  property s_me_cool = {s_me_cool} + ({h1} * -7)
+  property s_trap = {s_trap} + ({h1} * -1)
+  property s_how_are_you = {s_how_are_you} + ({h2} * -15)
+  broadcast "brain-4"
+}
+
+blocks "Brain 4" {
+  property s_happy = {s_happy} + ({h2} * 15)
+  property s_who = {s_who} + ({h2} * -18)
+  property s_creator = {s_creator} + ({h2} * -19)
+  property s_game = {s_game} + ({h2} * 2)
+  property s_like = {s_like} + ({h2} * 2)
+  property s_checkpoint = {s_checkpoint} + ({h2} * 12)
+  property s_property = {s_property} + ({h2} * 22)
+  broadcast "brain-5"
+}
+
+blocks "Brain 5" {
+  property s_unknown = {s_unknown} + ({h2} * 2)
+  property s_my_name = {s_my_name} + ({h2} * -17)
+  property s_npc = {s_npc} + ({h2} * 9)
+  property s_how_are_you = {s_how_are_you} + ({h3} * -12)
+  property s_happy = {s_happy} + ({h3} * -29)
+  property s_sad = {s_sad} + ({h3} * -12)
+  property s_who = {s_who} + ({h3} * -3)
+  broadcast "brain-6"
+}
+
+blocks "Brain 6" {
+  property s_creator = {s_creator} + ({h3} * 10)
+  property s_help = {s_help} + ({h3} * 9)
+  property s_why = {s_why} + ({h3} * 12)
+  property s_cool = {s_cool} + ({h3} * -15)
+  property s_unknown = {s_unknown} + ({h3} * -3)
+  property s_music = {s_music} + ({h3} * 24)
+  property s_me_cool = {s_me_cool} + ({h3} * -12)
+  broadcast "brain-7"
+}
+
+blocks "Brain 7" {
+  property s_npc = {s_npc} + ({h3} * 8)
+  property s_who = {s_who} + ({h4} * 13)
+  property s_yes = {s_yes} + ({h4} * -11)
+  property s_idea = {s_idea} + ({h4} * -16)
+  property s_game = {s_game} + ({h4} * 2)
+  property s_timer = {s_timer} + ({h4} * 13)
+  property s_parkour = {s_parkour} + ({h4} * -5)
+  broadcast "brain-8"
+}
+
+blocks "Brain 8" {
+  property s_food = {s_food} + ({h4} * 5)
+  property s_games = {s_games} + ({h4} * 30)
+  property s_age = {s_age} + ({h4} * 3)
+  property s_trap = {s_trap} + ({h4} * -1)
+  property s_help = {s_help} + ({h5} * 9)
+  property s_joke = {s_joke} + ({h5} * 24)
+  property s_like = {s_like} + ({h5} * 2)
+  broadcast "brain-9"
+}
+
+blocks "Brain 9" {
+  property s_cool = {s_cool} + ({h5} * 13)
+  property s_dumb = {s_dumb} + ({h5} * 14)
+  property s_friend = {s_friend} + ({h5} * 11)
+  property s_bye = {s_bye} + ({h5} * -22)
+  property s_timer = {s_timer} + ({h5} * -5)
+  property s_channel = {s_channel} + ({h5} * -13)
+  property s_checkpoint = {s_checkpoint} + ({h5} * -14)
+  broadcast "brain-10"
+}
+
+blocks "Brain 10" {
+  property s_unknown = {s_unknown} + ({h5} * -2)
+  property s_school = {s_school} + ({h5} * -14)
+  property s_me_cool = {s_me_cool} + ({h5} * 10)
+  property s_happy = {s_happy} + ({h6} * 5)
+  property s_sad = {s_sad} + ({h6} * -17)
+  property s_why = {s_why} + ({h6} * -1)
+  property s_no = {s_no} + ({h6} * -1)
+  broadcast "brain-11"
+}
+
+blocks "Brain 11" {
+  property s_dumb = {s_dumb} + ({h6} * -23)
+  property s_door = {s_door} + ({h6} * -13)
+  property s_shop = {s_shop} + ({h6} * 12)
+  property s_channel = {s_channel} + ({h6} * 15)
+  property s_pets = {s_pets} + ({h6} * 24)
+  property best = {s_greet}
+  property idx = 0
+  if {s_how_are_you} > {best} {
+    property best = {s_how_are_you}
+    property idx = 1
+  }
+  broadcast "brain-12"
+}
+
+blocks "Brain 12" {
+  if {s_happy} > {best} {
+    property best = {s_happy}
+    property idx = 2
+  }
+  if {s_sad} > {best} {
+    property best = {s_sad}
+    property idx = 3
+  }
+  if {s_who} > {best} {
+    property best = {s_who}
+    property idx = 4
+  }
+  if {s_creator} > {best} {
+    property best = {s_creator}
+    property idx = 5
+  }
+  if {s_help} > {best} {
+    property best = {s_help}
+    property idx = 6
+  }
+  broadcast "brain-13"
+}
+
+blocks "Brain 13" {
+  if {s_more} > {best} {
+    property best = {s_more}
+    property idx = 7
+  }
+  if {s_why} > {best} {
+    property best = {s_why}
+    property idx = 8
+  }
+  if {s_yes} > {best} {
+    property best = {s_yes}
+    property idx = 9
+  }
+  if {s_no} > {best} {
+    property best = {s_no}
+    property idx = 10
+  }
+  if {s_joke} > {best} {
+    property best = {s_joke}
+    property idx = 11
+  }
+  broadcast "brain-14"
+}
+
+blocks "Brain 14" {
+  if {s_fact} > {best} {
+    property best = {s_fact}
+    property idx = 12
+  }
+  if {s_riddle} > {best} {
+    property best = {s_riddle}
+    property idx = 13
+  }
+  if {s_idea} > {best} {
+    property best = {s_idea}
+    property idx = 14
+  }
+  if {s_game} > {best} {
+    property best = {s_game}
+    property idx = 15
+  }
+  if {s_like} > {best} {
+    property best = {s_like}
+    property idx = 16
+  }
+  broadcast "brain-15"
+}
+
+blocks "Brain 15" {
+  if {s_cool} > {best} {
+    property best = {s_cool}
+    property idx = 17
+  }
+  if {s_dumb} > {best} {
+    property best = {s_dumb}
+    property idx = 18
+  }
+  if {s_friend} > {best} {
+    property best = {s_friend}
+    property idx = 19
+  }
+  if {s_thanks} > {best} {
+    property best = {s_thanks}
+    property idx = 20
+  }
+  if {s_bye} > {best} {
+    property best = {s_bye}
+    property idx = 21
+  }
+  broadcast "brain-16"
+}
+
+blocks "Brain 16" {
+  if {s_door} > {best} {
+    property best = {s_door}
+    property idx = 22
+  }
+  if {s_shop} > {best} {
+    property best = {s_shop}
+    property idx = 23
+  }
+  if {s_timer} > {best} {
+    property best = {s_timer}
+    property idx = 24
+  }
+  if {s_parkour} > {best} {
+    property best = {s_parkour}
+    property idx = 25
+  }
+  if {s_quiz} > {best} {
+    property best = {s_quiz}
+    property idx = 26
+  }
+  broadcast "brain-17"
+}
+
+blocks "Brain 17" {
+  if {s_wire} > {best} {
+    property best = {s_wire}
+    property idx = 27
+  }
+  if {s_channel} > {best} {
+    property best = {s_channel}
+    property idx = 28
+  }
+  if {s_button} > {best} {
+    property best = {s_button}
+    property idx = 29
+  }
+  if {s_barrier} > {best} {
+    property best = {s_barrier}
+    property idx = 30
+  }
+  if {s_teleport} > {best} {
+    property best = {s_teleport}
+    property idx = 31
+  }
+  broadcast "brain-18"
+}
+
+blocks "Brain 18" {
+  if {s_trigger} > {best} {
+    property best = {s_trigger}
+    property idx = 32
+  }
+  if {s_counter} > {best} {
+    property best = {s_counter}
+    property idx = 33
+  }
+  if {s_zone} > {best} {
+    property best = {s_zone}
+    property idx = 34
+  }
+  if {s_enemy} > {best} {
+    property best = {s_enemy}
+    property idx = 35
+  }
+  if {s_checkpoint} > {best} {
+    property best = {s_checkpoint}
+    property idx = 36
+  }
+  broadcast "brain-19"
+}
+
+blocks "Brain 19" {
+  if {s_property} > {best} {
+    property best = {s_property}
+    property idx = 37
+  }
+  if {s_code} > {best} {
+    property best = {s_code}
+    property idx = 38
+  }
+  if {s_item} > {best} {
+    property best = {s_item}
+    property idx = 39
+  }
+  if {s_win} > {best} {
+    property best = {s_win}
+    property idx = 40
+  }
+  if {s_money} > {best} {
+    property best = {s_money}
+    property idx = 41
+  }
+  broadcast "brain-20"
+}
+
+blocks "Brain 20" {
+  if {s_unknown} > {best} {
+    property best = {s_unknown}
+    property idx = 42
+  }
+  if {s_school} > {best} {
+    property best = {s_school}
+    property idx = 43
+  }
+  if {s_pets} > {best} {
+    property best = {s_pets}
+    property idx = 44
+  }
+  if {s_food} > {best} {
+    property best = {s_food}
+    property idx = 45
+  }
+  if {s_music} > {best} {
+    property best = {s_music}
+    property idx = 46
+  }
+  broadcast "brain-21"
+}
+
+blocks "Brain 21" {
+  if {s_games} > {best} {
+    property best = {s_games}
+    property idx = 47
+  }
+  if {s_my_name} > {best} {
+    property best = {s_my_name}
+    property idx = 48
+  }
+  if {s_age} > {best} {
+    property best = {s_age}
+    property idx = 49
+  }
+  if {s_me_cool} > {best} {
+    property best = {s_me_cool}
+    property idx = 50
+  }
+  if {s_story} > {best} {
+    property best = {s_story}
+    property idx = 51
+  }
+  broadcast "brain-22"
+}
+
+blocks "Brain 22" {
+  if {s_popup} > {best} {
+    property best = {s_popup}
+    property idx = 52
+  }
+  if {s_team} > {best} {
+    property best = {s_team}
+    property idx = 53
+  }
+  if {s_npc} > {best} {
+    property best = {s_npc}
+    property idx = 54
+  }
+  if {s_trap} > {best} {
+    property best = {s_trap}
+    property idx = 55
+  }
+  if {idx} == 7 {
+    property idx = {last}
+  }
+  property last = {idx}
+  broadcast "brain-23"
+}
+
+blocks "Brain 23" {
+  property d1_2 = random(1, 2) + ({idx} * 100)
+  property d1_3 = random(1, 3) + ({idx} * 100)
+  property d1_4 = random(1, 4) + ({idx} * 100)
+  property d1_5 = random(1, 5) + ({idx} * 100)
+  property d1_16 = random(1, 16) + ({idx} * 100)
+  property d1_24 = random(1, 24) + ({idx} * 100)
+  property d2_2 = random(1, 2) + ({idx} * 100)
+  broadcast "brain-24"
+}
+
+blocks "Brain 24" {
+  property d2_3 = random(1, 3) + ({idx} * 100)
+  property d2_4 = random(1, 4) + ({idx} * 100)
+  property d2_5 = random(1, 5) + ({idx} * 100)
+  property d2_6 = random(1, 6) + ({idx} * 100)
+  property d2_7 = random(1, 7) + ({idx} * 100)
+  property d2_23 = random(1, 23) + ({idx} * 100)
+  property d2_24 = random(1, 24) + ({idx} * 100)
+  broadcast "brain-25"
+}
+
+blocks "Brain 25" {
+  property d3_3 = random(1, 3) + ({idx} * 100)
+  property d3_5 = random(1, 5) + ({idx} * 100)
+  property part1 = ""
+  property part2 = ""
+  property part3 = ""
+  property s_greet = 1274
+  property s_how_are_you = 805
+  property s_happy = 882
+  property s_sad = 1261
+  property s_who = 925
+  property s_creator = 736
+  property s_help = 658
+  property s_more = 899
+  property s_why = 634
+  property s_yes = 656
+  property s_no = 902
+  property s_joke = 59
+  property s_fact = 895
+  property s_riddle = 895
+  broadcast "brain-26"
+}
+
+blocks "Brain 26" {
+  property s_idea = 1269
+  property s_game = 969
+  property s_like = 93
+  property s_cool = 561
+  property s_dumb = 688
+  property s_friend = 586
+  property s_thanks = 894
+  property s_bye = 1366
+  property s_door = 1036
+  property s_shop = 744
+  property s_timer = 698
+  property s_parkour = 1014
+  property s_quiz = 895
+  property s_wire = 895
+  property s_channel = 1023
+  property s_button = 895
+  property s_barrier = 895
+  property s_teleport = 895
+  property s_trigger = 895
+  property s_counter = 895
+  property s_zone = 895
+  property s_enemy = 895
+  property s_checkpoint = 977
+  broadcast "brain-27"
+}
+
+blocks "Brain 27" {
+  property s_property = 330
+  property s_code = 958
+  property s_item = 895
+  property s_win = 895
+  property s_money = 895
+  property s_unknown = 1055
+  property s_school = 582
+  property s_pets = 499
+  property s_food = 763
+  property s_music = 211
+  property s_games = 0
+  property s_my_name = 1383
+  property s_age = 752
+  property s_me_cool = 984
+  property s_story = 902
+  property s_popup = 895
+  property s_team = 895
+  property s_npc = 530
+  property s_trap = 971
+  property h1 = 30
+  property h2 = 20
+  property h3 = 17
+  property h4 = 23
+  broadcast "brain-28"
+}
+
+blocks "Brain 28" {
+  property h5 = 25
+  property h6 = 12
+  property said = ""
+  broadcast "say"
+  broadcast "speak"
+}
+
+blocks "Tile CLEAR" when triggered {
+  property s_greet = 1274
+  property s_how_are_you = 805
+  property s_happy = 882
+  property s_sad = 1261
+  property s_who = 925
+  property s_creator = 736
+  property s_help = 658
+  property s_more = 899
+  property s_why = 634
+  property s_yes = 656
+  property s_no = 902
+  property s_joke = 59
+  property s_fact = 895
+  property s_riddle = 895
+  property s_idea = 1269
+  property s_game = 969
+  property s_like = 93
+  property s_cool = 561
+  property s_dumb = 688
+  property s_friend = 586
+  property s_thanks = 894
+  property s_bye = 1366
+  property s_door = 1036
+  broadcast "clear-2"
+}
+
+blocks "Clear 2" {
+  property s_shop = 744
+  property s_timer = 698
+  property s_parkour = 1014
+  property s_quiz = 895
+  property s_wire = 895
+  property s_channel = 1023
+  property s_button = 895
+  property s_barrier = 895
+  property s_teleport = 895
+  property s_trigger = 895
+  property s_counter = 895
+  property s_zone = 895
+  property s_enemy = 895
+  property s_checkpoint = 977
+  property s_property = 330
+  property s_code = 958
+  property s_item = 895
+  property s_win = 895
+  property s_money = 895
+  property s_unknown = 1055
+  property s_school = 582
+  property s_pets = 499
+  property s_food = 763
+  broadcast "clear-3"
+}
+
+blocks "Clear 3" {
+  property s_music = 211
+  property s_games = 0
+  property s_my_name = 1383
+  property s_age = 752
+  property s_me_cool = 984
+  property s_story = 902
+  property s_popup = 895
+  property s_team = 895
+  property s_npc = 530
+  property s_trap = 971
+  property h1 = 30
+  property h2 = 20
+  property h3 = 17
+  property h4 = 23
+  property h5 = 25
+  property h6 = 12
+  property said = ""
+  broadcast "said"
+}
+
+blocks "Answers 1" {
+  if {d1_5} == 1 {
+    property part1 = "Hey " + {player} + "!"
+  }
+  if {d1_5} == 2 {
+    property part1 = "Hi " + {player} + "!"
+  }
+  if {d1_5} == 3 {
+    property part1 = "Hello, " + {player} + "!"
+  }
+  if {d1_5} == 4 {
+    property part1 = "Oh, hi " + {player} + "!"
+  }
+  if {d1_5} == 5 {
+    property part1 = "Welcome back, " + {player} + "!"
+  }
+  if {d2_4} == 1 {
+    property part2 = " I'm Gizmo, the NPC whose brain is block code."
+  }
+}
+
+blocks "Answers 2" {
+  if {d2_4} == 2 {
+    property part2 = " Gizmo here."
+  }
+  if {d2_4} == 3 {
+    property part2 = " Good to see you."
+  }
+  if {d3_5} == 1 {
+    property part3 = " Ask me how to make something, like HOW MAKE DOOR."
+  }
+  if {d3_5} == 2 {
+    property part3 = " What are we building today?"
+  }
+  if {d3_5} == 3 {
+    property part3 = " Want a joke, a fact, or a map idea?"
+  }
+  if {d3_5} == 4 {
+    property part3 = " Step on words, then SEND."
+  }
+  if {d3_5} == 5 {
+    property part3 = " Want to hear a story? Say STORY."
+  }
+  if {d1_5} == 101 {
+    property part1 = "I'm great!"
+  }
+  if {d1_5} == 102 {
+    property part1 = "Doing awesome!"
+  }
+}
+
+blocks "Answers 3" {
+  if {d1_5} == 103 {
+    property part1 = "All systems go!"
+  }
+  if {d1_5} == 104 {
+    property part1 = "Pretty good!"
+  }
+  if {d1_5} == 105 {
+    property part1 = "Never better!"
+  }
+  if {d2_6} == 101 {
+    property part2 = " My triggers are firing and my channels are clear."
+  }
+  if {d2_6} == 102 {
+    property part2 = " Nobody has unplugged a wire today."
+  }
+  if {d2_6} == 103 {
+    property part2 = " Being made of blocks is fun."
+  }
+  if {d2_6} == 105 {
+    property part2 = " I just finished thinking about doors."
+  }
+  if {d2_6} == 106 {
+    property part2 = " Somebody walked over every tile today. Wild."
+  }
+}
+
+blocks "Answers 4" {
+  if {d3_3} == 101 {
+    property part3 = " How are you, " + {player} + "?"
+  }
+  if {d3_3} == 102 {
+    property part3 = " What about you?"
+  }
+  if {d3_3} == 103 {
+    property part3 = " How's your map going?"
+  }
+  if {d1_4} == 201 {
+    property part1 = "Love that!"
+  }
+  if {d1_4} == 202 {
+    property part1 = "Yay!"
+  }
+  if {d1_4} == 203 {
+    property part1 = "Awesome!"
+  }
+  if {d1_4} == 204 {
+    property part1 = "Glad to hear it, " + {player} + "!"
+  }
+}
+
+blocks "Answers 5" {
+  if {d2_5} == 201 {
+    property part2 = " Let's build something cool while you're in a good mood."
+  }
+  if {d2_5} == 202 {
+    property part2 = " Want a map idea to match?"
+  }
+  if {d2_5} == 203 {
+    property part2 = " Good vibes make good maps."
+  }
+  if {d2_5} == 204 {
+    property part2 = " Ask me anything."
+  }
+  if {d2_5} == 205 {
+    property part2 = " Share the good vibes! Say JOKE and I'll tell you one."
+  }
+  if {d1_4} == 301 {
+    property part1 = "Aw, I'm sorry, " + {player} + "."
+  }
+  if {d1_4} == 302 {
+    property part1 = "That sounds rough."
+  }
+  if {d1_4} == 303 {
+    property part1 = "Sorry you feel that way."
+  }
+}
+
+blocks "Answers 6" {
+  if {d1_4} == 304 {
+    property part1 = "I'm here for you, " + {player} + "."
+  }
+  if {d2_7} == 301 {
+    property part2 = " Want a joke? Say JOKE."
+  }
+  if {d2_7} == 302 {
+    property part2 = " A short break can really help."
+  }
+  if {d2_7} == 303 {
+    property part2 = " Building something silly might cheer you up."
+  }
+  if {d2_7} == 304 {
+    property part2 = " You can tell me more if you want."
+  }
+  if {d2_7} == 305 {
+    property part2 = " Remember: even the best builders have bad days."
+  }
+  if {d2_7} == 306 {
+    property part2 = " Want a story? Say STORY."
+  }
+  if {d2_7} == 307 {
+    property part2 = " Talking to someone you trust always helps."
+  }
+}
+
+blocks "Answers 7" {
+  if {d1_3} == 401 {
+    property part1 = "I'm Gizmo!"
+  }
+  if {d1_3} == 402 {
+    property part1 = "My name is Gizmo."
+  }
+  if {d1_3} == 403 {
+    property part1 = "Gizmo here!"
+  }
+  if {d2_5} == 401 {
+    property part2 = " I'm an AI built only from Gimkit devices: triggers, properties and block code."
+  }
+  if {d2_5} == 402 {
+    property part2 = " My brain is a small neural network stored in block code. Each word tile adds its weights."
+  }
+  if {d2_5} == 403 {
+    property part2 = " I'm a language model made of triggers and channels, with no internet at all."
+  }
+  if {d2_5} == 404 {
+    property part2 = " I'm an NPC. Every thought I have is a broadcast between triggers."
+  }
+  if {d2_5} == 405 {
+    property part2 = " I understand sentences by adding up numbers from every word you step on."
+  }
+  if {d1_2} == 501 {
+    property part1 = "I was trained outside the game, then compiled into Gimkit devices."
+  }
+}
+
+blocks "Answers 8" {
+  if {d1_2} == 502 {
+    property part1 = "A compiler turned my neural network into block code you can place by hand."
+  }
+  if {d2_3} == 501 {
+    property part2 = " Your words add up scores, a hidden layer mixes them, and the winner picks my answer."
+  }
+  if {d2_3} == 502 {
+    property part2 = " Each tile adds numbers to my neurons. Think triggers pick the biggest one."
+  }
+  if {d2_3} == 503 {
+    property part2 = " No loops in Gimkit, so my thoughts pass from trigger to trigger on channels."
+  }
+  if {d1_2} == 601 {
+    property part1 = "Step on word tiles to make a sentence, then step on SEND."
+  }
+  if {d1_2} == 602 {
+    property part1 = "Walk over words, then SEND. CLEAR starts over."
+  }
+  if {d2_5} == 601 {
+    property part2 = " I know devices: door, shop, timer, wire, channel, trigger, zone, counter and more."
+  }
+  if {d2_5} == 602 {
+    property part2 = " Try: HOW MAKE DOOR, WHAT CHANNEL, JOKE, IDEA, or FACT."
+  }
+  if {d2_5} == 603 {
+    property part2 = " Say MORE after any answer to get another one."
+  }
+}
+
+blocks "Answers 9" {
+  if {d2_5} == 604 {
+    property part2 = " I can chat too: HI, HOW ARE YOU, I SAD, YOU COOL."
+  }
+  if {d2_5} == 605 {
+    property part2 = " New: ask me about school, pets, food, music, games, stories, or your name."
+  }
+  if {d1_2} == 801 {
+    property part1 = "Good question!"
+  }
+  if {d1_2} == 802 {
+    property part1 = "Hmm, why?"
+  }
+  if {d2_3} == 801 {
+    property part2 = " Mostly because that's how Gimkit devices work: events in, actions out."
+  }
+  if {d2_3} == 802 {
+    property part2 = " Try it and see. Testing is the fastest way to learn Creative."
+  }
+  if {d2_3} == 803 {
+    property part2 = " Ask MORE and I'll explain it another way."
+  }
+  if {d1_4} == 901 {
+    property part1 = "Great!"
+  }
+  if {d1_4} == 902 {
+    property part1 = "Okay!"
+  }
+}
+
+blocks "Answers 10" {
+  if {d1_4} == 903 {
+    property part1 = "Cool!"
+  }
+  if {d1_4} == 904 {
+    property part1 = "Awesome!"
+  }
+  if {d2_3} == 901 {
+    property part2 = " Ask me about any device, or say IDEA."
+  }
+  if {d2_3} == 902 {
+    property part2 = " What do you want to know?"
+  }
+  if {d2_3} == 903 {
+    property part2 = " Say JOKE or FACT if you just want fun stuff."
+  }
+  if {d1_3} == 1001 {
+    property part1 = "Okay, no problem."
+  }
+  if {d1_3} == 1002 {
+    property part1 = "That's fine!"
+  }
+  if {d1_3} == 1003 {
+    property part1 = "Alright."
+  }
+  if {d2_3} == 1001 {
+    property part2 = " I'm here if you change your mind."
+  }
+}
+
+blocks "Answers 11" {
+  if {d2_3} == 1002 {
+    property part2 = " Want a joke instead?"
+  }
+  if {d1_24} == 1101 {
+    property part1 = "Why did the trigger break up with the button? It felt pushed around."
+  }
+  if {d1_24} == 1102 {
+    property part1 = "Why don't barriers win arguments? They always get turned off."
+  }
+  if {d1_24} == 1103 {
+    property part1 = "I told a counter a joke. It said: that's one."
+  }
+  if {d1_24} == 1104 {
+    property part1 = "Why was the zone so calm? It had great boundaries."
+  }
+  if {d1_24} == 1105 {
+    property part1 = "I'd tell you a channel joke, but you might not be tuned in."
+  }
+  if {d1_24} == 1106 {
+    property part1 = "Why did the player bring a ladder to parkour? The checkpoint was on another level."
+  }
+  if {d1_24} == 1107 {
+    property part1 = "What's a teleporter's favorite game? Hide and seek. It's always somewhere else."
+  }
+  if {d1_24} == 1108 {
+    property part1 = "Why are sentries bad at poker? Everyone can see them coming."
+  }
+}
+
+blocks "Answers 12" {
+  if {d1_24} == 1109 {
+    property part1 = "Why did the wire feel important? It was connected to everything."
+  }
+  if {d1_24} == 1110 {
+    property part1 = "My property and I are close. We share everything... globally."
+  }
+  if {d1_24} == 1111 {
+    property part1 = "Why did the popup go to school? To improve its message."
+  }
+  if {d1_24} == 1112 {
+    property part1 = "What do you call a lazy repeater? A once-er."
+  }
+  if {d1_24} == 1113 {
+    property part1 = "Why did the barrier go to therapy? It had trouble opening up."
+  }
+  if {d1_24} == 1114 {
+    property part1 = "What did the checkpoint say to the player? I'll always take you back."
+  }
+  if {d1_24} == 1115 {
+    property part1 = "Why was the counter so calm? It knew everything adds up."
+  }
+  if {d1_24} == 1116 {
+    property part1 = "Why did the vending machine get a job? It needed more change in its life."
+  }
+  if {d1_24} == 1117 {
+    property part1 = "Why do lasers make bad friends? They're always cutting you off."
+  }
+}
+
+blocks "Answers 13" {
+  if {d1_24} == 1118 {
+    property part1 = "Why did the map maker go broke? Too many free items."
+  }
+  if {d1_24} == 1119 {
+    property part1 = "What do you call a sentry that tells jokes? A pun-ishment."
+  }
+  if {d1_24} == 1120 {
+    property part1 = "Why was the teleporter late? It took a shortcut."
+  }
+  if {d1_24} == 1121 {
+    property part1 = "What's a zone's favorite dance? The enter and exit shuffle."
+  }
+  if {d1_24} == 1122 {
+    property part1 = "Why did the property feel lonely? Nobody ever got it."
+  }
+  if {d1_24} == 1123 {
+    property part1 = "Why do triggers make good friends? They always react to you."
+  }
+  if {d1_24} == 1124 {
+    property part1 = "Knock knock. Who's there? Barrier. Barrier who? Barrier-ly made it through that door!"
+  }
+  if {d2_3} == 1101 {
+    property part2 = " Ha!"
+  }
+  if {d2_3} == 1102 {
+    property part2 = " Say MORE for another."
+  }
+}
+
+blocks "Answers 14" {
+  if {d1_3} == 1201 {
+    property part1 = "Fun fact:"
+  }
+  if {d1_3} == 1202 {
+    property part1 = "Did you know?"
+  }
+  if {d1_3} == 1203 {
+    property part1 = "Here's one:"
+  }
+  if {d2_24} == 1201 {
+    property part2 = " Octopuses have three hearts and blue blood."
+  }
+  if {d2_24} == 1202 {
+    property part2 = " Honey never spoils. Archaeologists found edible honey in ancient tombs."
+  }
+  if {d2_24} == 1203 {
+    property part2 = " Bananas are berries, but strawberries aren't."
+  }
+  if {d2_24} == 1204 {
+    property part2 = " Sharks are older than trees."
+  }
+  if {d2_24} == 1205 {
+    property part2 = " A day on Venus is longer than a year on Venus."
+  }
+  if {d2_24} == 1206 {
+    property part2 = " Wombat poop is cube shaped."
+  }
+}
+
+blocks "Answers 15" {
+  if {d2_24} == 1207 {
+    property part2 = " There are more possible chess games than atoms in the known universe."
+  }
+  if {d2_24} == 1208 {
+    property part2 = " Sloths can hold their breath longer than dolphins."
+  }
+  if {d2_24} == 1209 {
+    property part2 = " Your brain uses about 20 percent of your body's energy."
+  }
+  if {d2_24} == 1210 {
+    property part2 = " Lightning is about five times hotter than the surface of the sun."
+  }
+  if {d2_24} == 1211 {
+    property part2 = " Some turtles can breathe through their butts."
+  }
+  if {d2_24} == 1212 {
+    property part2 = " The Eiffel Tower grows about 15 cm taller in summer heat."
+  }
+  if {d2_24} == 1213 {
+    property part2 = " A group of flamingos is called a flamboyance."
+  }
+  if {d2_24} == 1214 {
+    property part2 = " Butterflies taste with their feet."
+  }
+  if {d2_24} == 1215 {
+    property part2 = " The shortest war in history lasted about 38 minutes."
+  }
+}
+
+blocks "Answers 16" {
+  if {d2_24} == 1216 {
+    property part2 = " Cows have best friends and get stressed when apart."
+  }
+  if {d2_24} == 1217 {
+    property part2 = " Octopuses can taste things with their arms."
+  }
+  if {d2_24} == 1218 {
+    property part2 = " A bolt of lightning contains enough energy to toast about 100,000 slices of bread."
+  }
+  if {d2_24} == 1219 {
+    property part2 = " Koalas sleep up to 22 hours a day."
+  }
+  if {d2_24} == 1220 {
+    property part2 = " The first video game is often said to be Tennis for Two, made in 1958."
+  }
+  if {d2_24} == 1221 {
+    property part2 = " Hot water can freeze faster than cold water in some conditions. It's called the Mpemba effect."
+  }
+  if {d2_24} == 1222 {
+    property part2 = " There are more trees on Earth than stars in the Milky Way."
+  }
+  if {d2_24} == 1223 {
+    property part2 = " A single cloud can weigh more than a million pounds."
+  }
+  if {d2_24} == 1224 {
+    property part2 = " Your nose can remember about 50,000 different smells."
+  }
+}
+
+blocks "Answers 17" {
+  if {d1_16} == 1301 {
+    property part1 = "What has keys but can't open locks? A keyboard!"
+  }
+  if {d1_16} == 1302 {
+    property part1 = "The more you take, the more you leave behind. What are they? Footsteps!"
+  }
+  if {d1_16} == 1303 {
+    property part1 = "What gets wetter the more it dries? A towel!"
+  }
+  if {d1_16} == 1304 {
+    property part1 = "What has a face and two hands but no arms? A clock!"
+  }
+  if {d1_16} == 1305 {
+    property part1 = "What can you catch but not throw? A cold!"
+  }
+  if {d1_16} == 1306 {
+    property part1 = "What has one eye but can't see? A needle!"
+  }
+  if {d1_16} == 1307 {
+    property part1 = "What goes up but never comes down? Your age!"
+  }
+  if {d1_16} == 1308 {
+    property part1 = "What has many teeth but can't bite? A comb!"
+  }
+  if {d1_16} == 1309 {
+    property part1 = "I'm tall when I'm young and short when I'm old. What am I? A candle!"
+  }
+}
+
+blocks "Answers 18" {
+  if {d1_16} == 1310 {
+    property part1 = "What runs but never walks? A river!"
+  }
+  if {d1_16} == 1311 {
+    property part1 = "What has hands but can't clap? A clock!"
+  }
+  if {d1_16} == 1312 {
+    property part1 = "What has a neck but no head? A bottle!"
+  }
+  if {d1_16} == 1313 {
+    property part1 = "What can travel around the world while staying in a corner? A stamp!"
+  }
+  if {d1_16} == 1314 {
+    property part1 = "The more you have of it, the less you see. What is it? Darkness!"
+  }
+  if {d1_16} == 1315 {
+    property part1 = "What has to be broken before you can use it? An egg!"
+  }
+  if {d1_16} == 1316 {
+    property part1 = "What belongs to you, but others use it more than you? Your name!"
+  }
+  if {d2_2} == 1301 {
+    property part2 = " Say MORE for another."
+  }
+  if {d1_4} == 1401 {
+    property part1 = "Idea:"
+  }
+}
+
+blocks "Answers 19" {
+  if {d1_4} == 1402 {
+    property part1 = "Try this:"
+  }
+  if {d1_4} == 1403 {
+    property part1 = "Ooh, how about"
+  }
+  if {d1_4} == 1404 {
+    property part1 = "Here's one:"
+  }
+  if {d2_23} == 1401 {
+    property part2 = " an escape room where hidden buttons open barriers one by one."
+  }
+  if {d2_23} == 1402 {
+    property part2 = " a tower climb with a new trap on every floor and a checkpoint between."
+  }
+  if {d2_23} == 1403 {
+    property part2 = " a treasure hunt: hide items and count finds with a counter."
+  }
+  if {d2_23} == 1404 {
+    property part2 = " a quiz race where each right answer drops the next barrier."
+  }
+  if {d2_23} == 1405 {
+    property part2 = " a maze of teleporters that send you to random rooms."
+  }
+  if {d2_23} == 1406 {
+    property part2 = " a boss fight with sentries and a shop between waves."
+  }
+}
+
+blocks "Answers 20" {
+  if {d2_23} == 1407 {
+    property part2 = " a zombie survival where a timer counts down to rescue."
+  }
+  if {d2_23} == 1408 {
+    property part2 = " a hide and seek map with zones that tell seekers they're close."
+  }
+  if {d2_23} == 1409 {
+    property part2 = " a mini town with shops, jobs that pay cash, and a bank."
+  }
+  if {d2_23} == 1410 {
+    property part2 = " a story adventure told with popups and talking NPCs like me!"
+  }
+  if {d2_23} == 1411 {
+    property part2 = " a capture the flag map with zones as bases."
+  }
+  if {d2_23} == 1412 {
+    property part2 = " a cooking game where items combine at vending machines."
+  }
+  if {d2_23} == 1413 {
+    property part2 = " a floor is lava map where barriers vanish one by one."
+  }
+  if {d2_23} == 1414 {
+    property part2 = " a detective mystery where clues are hidden behind buttons."
+  }
+  if {d2_23} == 1415 {
+    property part2 = " a racing map with teleporters as shortcuts and a timer for laps."
+  }
+}
+
+blocks "Answers 21" {
+  if {d2_23} == 1416 {
+    property part2 = " a museum where each room teaches a fact with popups."
+  }
+  if {d2_23} == 1417 {
+    property part2 = " a heist map where you sneak past sentries to reach a vault."
+  }
+  if {d2_23} == 1418 {
+    property part2 = " a parkour tower where each floor is themed like a different season."
+  }
+  if {d2_23} == 1419 {
+    property part2 = " a farming sim where items grow over time with repeaters."
+  }
+  if {d2_23} == 1420 {
+    property part2 = " a giant board game where a random number moves you around."
+  }
+  if {d2_23} == 1421 {
+    property part2 = " a ghost hunt in a dark mansion with zones that trigger scares."
+  }
+  if {d2_23} == 1422 {
+    property part2 = " an obstacle course where the floor changes when a counter goes up."
+  }
+  if {d2_23} == 1423 {
+    property part2 = " a talking NPC like me, with your own topics and answers!"
+  }
+  if {d1_2} == 1501 {
+    property part1 = "Gimkit Creative lets you build your own game maps."
+  }
+}
+
+blocks "Answers 22" {
+  if {d1_2} == 1502 {
+    property part1 = "In Creative, you build maps with terrain and devices."
+  }
+  if {d2_6} == 1501 {
+    property part2 = " Place devices, then connect them with wires or channels so one event causes another."
+  }
+  if {d2_6} == 1502 {
+    property part2 = " Start small: a spawn pad, some terrain, and a button that opens a barrier."
+  }
+  if {d2_6} == 1503 {
+    property part2 = " Devices are the logic: buttons, triggers, counters, barriers, zones and more."
+  }
+  if {d2_6} == 1504 {
+    property part2 = " Test often! Most bugs are a channel name typed two different ways."
+  }
+  if {d2_6} == 1505 {
+    property part2 = " Use the preview of your map often. Bugs hide in untested corners."
+  }
+  if {d2_6} == 1506 {
+    property part2 = " Plan your map on paper first: rooms, devices, and what triggers what."
+  }
+  if {d1_3} == 1601 {
+    property part1 = "I like"
+  }
+  if {d1_3} == 1602 {
+    property part1 = "My favorite thing is"
+  }
+}
+
+blocks "Answers 23" {
+  if {d1_3} == 1603 {
+    property part1 = "Honestly? I love"
+  }
+  if {d2_5} == 1601 {
+    property part2 = " channels. They're how I think."
+  }
+  if {d2_5} == 1602 {
+    property part2 = " players who test their maps."
+  }
+  if {d2_5} == 1603 {
+    property part2 = " parkour maps, even though I can't jump."
+  }
+  if {d2_5} == 1604 {
+    property part2 = " the color of a working wire."
+  }
+  if {d2_5} == 1605 {
+    property part2 = " when someone steps on SEND."
+  }
+  if {d1_4} == 1701 {
+    property part1 = "Aw, thanks " + {player} + "!"
+  }
+  if {d1_4} == 1702 {
+    property part1 = "That made my day!"
+  }
+}
+
+blocks "Answers 24" {
+  if {d1_4} == 1703 {
+    property part1 = "Thank you!"
+  }
+  if {d1_4} == 1704 {
+    property part1 = "You're too kind!"
+  }
+  if {d2_4} == 1701 {
+    property part2 = " You're pretty cool too."
+  }
+  if {d2_4} == 1702 {
+    property part2 = " My neurons are blushing."
+  }
+  if {d2_4} == 1703 {
+    property part2 = " I'll tell my triggers."
+  }
+  if {d1_3} == 1801 {
+    property part1 = "Fair, I'm only made of blocks."
+  }
+  if {d1_3} == 1802 {
+    property part1 = "Ouch!"
+  }
+  if {d1_3} == 1803 {
+    property part1 = "Sorry about that, " + {player} + "."
+  }
+}
+
+blocks "Answers 25" {
+  if {d2_3} == 1801 {
+    property part2 = " I'm trying my best with a few hundred numbers."
+  }
+  if {d2_3} == 1802 {
+    property part2 = " Try asking about a device, that's where I'm smartest."
+  }
+  if {d2_3} == 1803 {
+    property part2 = " Teach me more by editing my training sentences!"
+  }
+  if {d1_3} == 1901 {
+    property part1 = "Of course we're friends, " + {player} + "!"
+  }
+  if {d1_3} == 1902 {
+    property part1 = "Friends? Absolutely!"
+  }
+  if {d1_3} == 1903 {
+    property part1 = "Best builder buddies!"
+  }
+  if {d2_3} == 1901 {
+    property part2 = " I'll be right here in the map."
+  }
+  if {d2_3} == 1902 {
+    property part2 = " You can visit any time."
+  }
+}
+
+blocks "Answers 26" {
+  if {d1_4} == 2001 {
+    property part1 = "You're welcome, " + {player} + "!"
+  }
+  if {d1_4} == 2002 {
+    property part1 = "Anytime!"
+  }
+  if {d1_4} == 2003 {
+    property part1 = "No problem!"
+  }
+  if {d1_4} == 2004 {
+    property part1 = "Happy to help!"
+  }
+  if {d2_6} == 2001 {
+    property part2 = " Happy building."
+  }
+  if {d2_6} == 2002 {
+    property part2 = " That's what NPCs are for."
+  }
+  if {d2_6} == 2003 {
+    property part2 = " Come back if you get stuck."
+  }
+  if {d2_6} == 2005 {
+    property part2 = " Go build something awesome."
+  }
+}
+
+blocks "Answers 27" {
+  if {d2_6} == 2006 {
+    property part2 = " You're a great student, " + {player} + "."
+  }
+  if {d1_4} == 2101 {
+    property part1 = "Bye, " + {player} + "!"
+  }
+  if {d1_4} == 2102 {
+    property part1 = "See you later!"
+  }
+  if {d1_4} == 2103 {
+    property part1 = "Goodbye!"
+  }
+  if {d1_4} == 2104 {
+    property part1 = "Catch you later, " + {player} + "!"
+  }
+  if {d2_6} == 2101 {
+    property part2 = " Good luck with your map."
+  }
+  if {d2_6} == 2102 {
+    property part2 = " Come back soon."
+  }
+}
+
+blocks "Answers 28" {
+  if {d2_6} == 2103 {
+    property part2 = " I'll keep the triggers warm."
+  }
+  if {d2_6} == 2105 {
+    property part2 = " Don't forget to save your map!"
+  }
+  if {d2_6} == 2106 {
+    property part2 = " Remember: test, fix, repeat."
+  }
+  if {d1_3} == 2201 {
+    property part1 = "Doors are barriers you switch off."
+  }
+  if {d1_3} == 2202 {
+    property part1 = "Easy!"
+  }
+  if {d1_3} == 2203 {
+    property part1 = "Here's a door:"
+  }
+  if {d2_6} == 2201 {
+    property part2 = " Put a barrier in the doorway. Set a button to transmit on channel open, and set the barrier to deactivate when receiving open."
+  }
+  if {d2_6} == 2202 {
+    property part2 = " Place a barrier, then wire a button to it: when pressed, deactivate barrier."
+  }
+  if {d2_6} == 2203 {
+    property part2 = " For a key door, use a trigger in the doorway. Only let it open the barrier if the player has the key item."
+  }
+}
+
+blocks "Answers 29" {
+  if {d2_6} == 2204 {
+    property part2 = " To close a door again, have a second button or a repeater send the barrier an activate signal."
+  }
+  if {d2_6} == 2205 {
+    property part2 = " For a timed door, have a repeater close the barrier again after a few seconds."
+  }
+  if {d2_6} == 2206 {
+    property part2 = " For a team door, only let the trigger open the barrier if the player is on the right team."
+  }
+  if {d1_2} == 2301 {
+    property part1 = "Shops use vending machines."
+  }
+  if {d1_2} == 2302 {
+    property part1 = "Use a vending machine!"
+  }
+  if {d2_6} == 2301 {
+    property part2 = " Pick the item it grants and what it costs. Cash is the usual currency."
+  }
+  if {d2_6} == 2302 {
+    property part2 = " Line several vending machines up in a room and give each a different item and price."
+  }
+  if {d2_6} == 2303 {
+    property part2 = " You can have the purchase transmit on a channel, so buying a key can open a door."
+  }
+  if {d2_6} == 2304 {
+    property part2 = " Give players ways to earn cash first, like knocking out sentries or answering questions."
+  }
+}
+
+blocks "Answers 30" {
+  if {d2_6} == 2305 {
+    property part2 = " Put a popup by the shop door telling players what each item does."
+  }
+  if {d2_6} == 2306 {
+    property part2 = " Sell keys, power ups or cosmetics. Players love a good upgrade."
+  }
+  if {d1_2} == 2401 {
+    property part1 = "Timers use a repeater and a counter."
+  }
+  if {d1_2} == 2402 {
+    property part1 = "Easy way: game settings can set a time limit."
+  }
+  if {d2_5} == 2401 {
+    property part2 = " Make a repeater fire every second and decrement a counter. When the counter hits 0, transmit game over."
+  }
+  if {d2_5} == 2402 {
+    property part2 = " Show the counter on the game overlay so everyone sees the countdown."
+  }
+  if {d2_5} == 2403 {
+    property part2 = " For a stopwatch, increment the counter instead and stop the repeater at the finish."
+  }
+  if {d2_5} == 2404 {
+    property part2 = " To show seconds left, put the counter on the game overlay."
+  }
+  if {d2_5} == 2405 {
+    property part2 = " Add a zone that pauses the timer by stopping the repeater while players are inside."
+  }
+}
+
+blocks "Answers 31" {
+  if {d1_2} == 2501 {
+    property part1 = "Parkour tips:"
+  }
+  if {d1_2} == 2502 {
+    property part1 = "For a good obby:"
+  }
+  if {d2_4} == 2501 {
+    property part2 = " start with easy jumps and make them harder slowly."
+  }
+  if {d2_4} == 2502 {
+    property part2 = " put a checkpoint every few jumps so falling isn't painful."
+  }
+  if {d2_4} == 2503 {
+    property part2 = " add lasers or moving barriers in the hard parts."
+  }
+  if {d2_4} == 2504 {
+    property part2 = " end with a trigger that shows a popup and teleports players back to the lobby."
+  }
+  if {d1_4} == 2601 {
+    property part1 = "Use a questioner device."
+  }
+  if {d1_4} == 2602 {
+    property part1 = "Quizzes use the questioner."
+  }
+  if {d1_4} == 2603 {
+    property part1 = "use teleporters to send fallen players back to the last floor."
+  }
+}
+
+blocks "Answers 32" {
+  if {d1_4} == 2604 {
+    property part1 = "add a hidden shortcut for pros behind a secret barrier."
+  }
+  if {d2_3} == 2601 {
+    property part2 = " It asks questions from a kit and can transmit on separate channels for right and wrong answers."
+  }
+  if {d2_3} == 2602 {
+    property part2 = " Wire right answers to a counter for score, or to a barrier to open the next room."
+  }
+  if {d2_3} == 2603 {
+    property part2 = " Give cash or items for right answers with an item granter."
+  }
+  if {d1_2} == 2701 {
+    property part1 = "A wire links two devices."
+  }
+  if {d1_2} == 2702 {
+    property part1 = "Wires connect one device to another."
+  }
+  if {d2_5} == 2701 {
+    property part2 = " You pick a when on the first device and a then on the second, like button pressed, then barrier deactivate."
+  }
+  if {d2_5} == 2702 {
+    property part2 = " Wires are great for one-to-one links. For many devices, channels are cleaner."
+  }
+  if {d2_5} == 2703 {
+    property part2 = " If a wire seems broken, check you picked the right when and then."
+  }
+}
+
+blocks "Answers 33" {
+  if {d2_5} == 2704 {
+    property part2 = " Wires work best for nearby devices. Far apart? Use a channel."
+  }
+  if {d2_5} == 2705 {
+    property part2 = " You can wire one device to many devices, but it gets messy fast."
+  }
+  if {d1_2} == 2801 {
+    property part1 = "A channel is a named message."
+  }
+  if {d1_2} == 2802 {
+    property part1 = "Channels broadcast by name."
+  }
+  if {d2_5} == 2801 {
+    property part2 = " One device transmits on a channel and every device listening on that channel reacts."
+  }
+  if {d2_5} == 2802 {
+    property part2 = " Type the exact same name in both devices. Capitals count!"
+  }
+  if {d2_5} == 2803 {
+    property part2 = " Block code can broadcast on channels too. That's how I think: every step of my brain is a broadcast."
+  }
+  if {d2_5} == 2804 {
+    property part2 = " Channels are how lots of devices react to one event, like a whole room lighting up."
+  }
+  if {d2_5} == 2805 {
+    property part2 = " A good habit: name channels after what they do, like open door or start round."
+  }
+}
+
+blocks "Answers 34" {
+  if {d1_2} == 2901 {
+    property part1 = "Buttons are things players press."
+  }
+  if {d1_2} == 2902 {
+    property part1 = "Press a button, send a signal."
+  }
+  if {d2_3} == 2901 {
+    property part2 = " Set its when pressed transmit on channel, then have other devices listen on that channel."
+  }
+  if {d2_3} == 2902 {
+    property part2 = " You can wire it straight to a device, like a barrier or an item granter."
+  }
+  if {d2_3} == 2903 {
+    property part2 = " Limit how many times it can be pressed to make one-time switches."
+  }
+  if {d1_2} == 3001 {
+    property part1 = "A barrier is a wall you can switch on and off."
+  }
+  if {d1_2} == 3002 {
+    property part1 = "Barriers block paths."
+  }
+  if {d2_4} == 3001 {
+    property part2 = " Deactivate it to open the way, activate it to close it."
+  }
+  if {d2_4} == 3002 {
+    property part2 = " Make it invisible and you have a secret wall."
+  }
+}
+
+blocks "Answers 35" {
+  if {d2_4} == 3003 {
+    property part2 = " Use them as doors, gates between levels, or to lock players in a boss room."
+  }
+  if {d2_4} == 3004 {
+    property part2 = " A barrier that turns on behind players makes a great no-going-back moment."
+  }
+  if {d1_2} == 3101 {
+    property part1 = "Teleporters move players instantly."
+  }
+  if {d1_2} == 3102 {
+    property part1 = "Link two teleporters."
+  }
+  if {d2_4} == 3101 {
+    property part2 = " Give a teleporter a target and walking in sends players there."
+  }
+  if {d2_4} == 3102 {
+    property part2 = " A trigger can teleport players too, which is handy for traps and level ends."
+  }
+  if {d2_4} == 3103 {
+    property part2 = " Use them for lobbies, level select rooms and mazes."
+  }
+  if {d2_4} == 3104 {
+    property part2 = " Send players to a secret room with a hidden teleporter."
+  }
+  if {d1_2} == 3201 {
+    property part1 = "A trigger is an invisible box that fires when a player walks in."
+  }
+}
+
+blocks "Answers 36" {
+  if {d1_2} == 3202 {
+    property part1 = "Triggers react to players or channels."
+  }
+  if {d2_4} == 3201 {
+    property part2 = " It can transmit on a channel, or run block code. My word tiles are triggers!"
+  }
+  if {d2_4} == 3202 {
+    property part2 = " Set trigger when receiving on channel to fire it from other devices too."
+  }
+  if {d2_4} == 3203 {
+    property part2 = " Use them for traps, cutscenes and checkpoints that do extra stuff."
+  }
+  if {d2_4} == 3204 {
+    property part2 = " Set a trigger's delay to stop players spamming it."
+  }
+  if {d1_2} == 3301 {
+    property part1 = "A counter holds a number."
+  }
+  if {d1_2} == 3302 {
+    property part1 = "Counters count things."
+  }
+  if {d2_3} == 3301 {
+    property part2 = " Increment or decrement it with channels, and give it a target to transmit when reached."
+  }
+  if {d2_3} == 3302 {
+    property part2 = " For score, increment it each time a player does the thing, and show it on the overlay."
+  }
+}
+
+blocks "Answers 37" {
+  if {d2_3} == 3303 {
+    property part2 = " For per-player scores, a property with player scope works well too."
+  }
+  if {d1_2} == 3401 {
+    property part1 = "A zone is an area that knows who's inside."
+  }
+  if {d1_2} == 3402 {
+    property part1 = "Zones track players in an area."
+  }
+  if {d2_4} == 3401 {
+    property part2 = " It can transmit when a player enters or leaves."
+  }
+  if {d2_4} == 3402 {
+    property part2 = " Use them for safe zones, capture points, or starting music in a room."
+  }
+  if {d2_4} == 3403 {
+    property part2 = " Zones can run block code too."
+  }
+  if {d2_4} == 3404 {
+    property part2 = " A zone around a boss room can start the fight the moment someone walks in."
+  }
+  if {d1_2} == 3501 {
+    property part1 = "Sentries are your enemies."
+  }
+  if {d1_2} == 3502 {
+    property part1 = "For enemies, use sentries."
+  }
+}
+
+blocks "Answers 38" {
+  if {d2_5} == 3501 {
+    property part2 = " Set their health, damage and team, then wire knocked out to a reward."
+  }
+  if {d2_5} == 3502 {
+    property part2 = " For a boss, give a sentry lots of health and lock the room with barriers until it's knocked out."
+  }
+  if {d2_5} == 3503 {
+    property part2 = " Count knockouts with a counter to open the next wave."
+  }
+  if {d2_5} == 3504 {
+    property part2 = " Put a health bar on the overlay so players can see the boss losing."
+  }
+  if {d2_5} == 3505 {
+    property part2 = " Make waves: when a counter of knockouts hits a number, open the next room of sentries."
+  }
+  if {d1_2} == 3601 {
+    property part1 = "Checkpoints set where players respawn."
+  }
+  if {d1_2} == 3602 {
+    property part1 = "Spawn pads and checkpoints control respawning."
+  }
+  if {d2_3} == 3601 {
+    property part2 = " When a player touches a checkpoint, that's their new respawn point."
+  }
+  if {d2_3} == 3602 {
+    property part2 = " Spawn pads set where players start. Put one in your lobby."
+  }
+}
+
+blocks "Answers 39" {
+  if {d2_3} == 3603 {
+    property part2 = " Space checkpoints out in parkour so it's hard but fair."
+  }
+  if {d1_2} == 3701 {
+    property part1 = "A property stores a value, like a variable."
+  }
+  if {d1_2} == 3702 {
+    property part1 = "Properties are your map's memory."
+  }
+  if {d2_3} == 3701 {
+    property part2 = " They can hold numbers, text, or true and false, for everyone, a team, or each player."
+  }
+  if {d2_3} == 3702 {
+    property part2 = " Set and get them in block code. My whole brain is about 60 properties!"
+  }
+  if {d2_3} == 3703 {
+    property part2 = " Use them to remember keys found, levels beaten, or the last thing someone said."
+  }
+  if {d1_2} == 3801 {
+    property part1 = "Block code is like Scratch inside a device."
+  }
+  if {d1_2} == 3802 {
+    property part1 = "Some devices can run block code."
+  }
+  if {d2_5} == 3801 {
+    property part2 = " Snap blocks together: get and set properties, do math, compare, and broadcast on channels."
+  }
+}
+
+blocks "Answers 40" {
+  if {d2_5} == 3802 {
+    property part2 = " There are no loops, so chain devices with channels instead. That's how I work!"
+  }
+  if {d2_5} == 3803 {
+    property part2 = " Each program fits about 75 blocks, so split big ideas across devices."
+  }
+  if {d2_5} == 3804 {
+    property part2 = " Gimkit counts every piece, even property names, so keep programs short."
+  }
+  if {d2_5} == 3805 {
+    property part2 = " Properties are the memory of block code. Set them, get them, compare them."
+  }
+  if {d1_2} == 3901 {
+    property part1 = "Use an item granter."
+  }
+  if {d1_2} == 3902 {
+    property part1 = "Item granters hand out items."
+  }
+  if {d2_3} == 3901 {
+    property part2 = " Pick the item and amount, then wire a button or trigger to grant it."
+  }
+  if {d2_3} == 3902 {
+    property part2 = " Vending machines sell items, and item granters give them for free."
+  }
+  if {d2_3} == 3903 {
+    property part2 = " Hide loot behind puzzles so players earn their gear."
+  }
+}
+
+blocks "Answers 41" {
+  if {d1_2} == 4001 {
+    property part1 = "Use the end game device."
+  }
+  if {d1_2} == 4002 {
+    property part1 = "Winning uses end game."
+  }
+  if {d2_4} == 4001 {
+    property part2 = " Put a trigger at the finish line and have it activate end game."
+  }
+  if {d2_4} == 4002 {
+    property part2 = " Or end the game when a counter hits the goal, like 10 coins collected."
+  }
+  if {d2_4} == 4003 {
+    property part2 = " Game settings can also end it on a time limit."
+  }
+  if {d2_4} == 4004 {
+    property part2 = " Show a popup with the winner's name before the game ends."
+  }
+  if {d1_2} == 4101 {
+    property part1 = "In Creative, the map maker decides how cash works."
+  }
+  if {d1_2} == 4102 {
+    property part1 = "Cash is up to the builder."
+  }
+  if {d2_4} == 4101 {
+    property part2 = " Common ways: answer questions, knock out sentries, or collect items."
+  }
+}
+
+blocks "Answers 42" {
+  if {d2_4} == 4102 {
+    property part2 = " Give cash with an item granter set to cash, and spend it at vending machines."
+  }
+  if {d2_4} == 4103 {
+    property part2 = " Show players their cash goal with the game overlay."
+  }
+  if {d2_4} == 4104 {
+    property part2 = " Make players save up: put the best item at a high price."
+  }
+  if {d1_3} == 4201 {
+    property part1 = "Hmm, I'm not sure what you mean."
+  }
+  if {d1_3} == 4202 {
+    property part1 = "I didn't get that one."
+  }
+  if {d1_3} == 4203 {
+    property part1 = "My circuits are puzzled."
+  }
+  if {d2_4} == 4201 {
+    property part2 = " Add a topic word, like DOOR or JOKE."
+  }
+  if {d2_4} == 4202 {
+    property part2 = " Try: HOW MAKE DOOR."
+  }
+  if {d2_4} == 4203 {
+    property part2 = " Step on HELP for ideas."
+  }
+}
+
+blocks "Answers 43" {
+  if {d2_4} == 4204 {
+    property part2 = " I know about devices, jokes, facts and ideas."
+  }
+  if {d1_4} == 4301 {
+    property part1 = "School, huh?"
+  }
+  if {d1_4} == 4302 {
+    property part1 = "Ah, school."
+  }
+  if {d1_4} == 4303 {
+    property part1 = "Homework time?"
+  }
+  if {d1_4} == 4304 {
+    property part1 = "I hear you, " + {player} + "."
+  }
+  if {d2_6} == 4301 {
+    property part2 = " Fun fact: building maps is basically a science project."
+  }
+  if {d2_6} == 4302 {
+    property part2 = " Take breaks, it helps your brain remember."
+  }
+  if {d2_6} == 4303 {
+    property part2 = " You've got this!"
+  }
+}
+
+blocks "Answers 44" {
+  if {d2_6} == 4304 {
+    property part2 = " Learning is just leveling up in real life."
+  }
+  if {d2_6} == 4305 {
+    property part2 = " Pro tip: teach someone else and you'll remember it twice as well."
+  }
+  if {d2_6} == 4306 {
+    property part2 = " At least Gimkit makes studying a game!"
+  }
+  if {d1_3} == 4401 {
+    property part1 = "Pets are the best!"
+  }
+  if {d1_3} == 4402 {
+    property part1 = "Aww!"
+  }
+  if {d1_3} == 4403 {
+    property part1 = "I love animals, " + {player} + "!"
+  }
+  if {d2_5} == 4401 {
+    property part2 = " If I had a pet it would be a pixel cat that sits on the SEND tile."
+  }
+  if {d2_5} == 4402 {
+    property part2 = " Dogs make great checkpoint guards."
+  }
+}
+
+blocks "Answers 45" {
+  if {d2_5} == 4403 {
+    property part2 = " Cats would definitely knock over my barriers."
+  }
+  if {d2_5} == 4404 {
+    property part2 = " What's your pet's name? Step on words to tell me about it!"
+  }
+  if {d2_5} == 4405 {
+    property part2 = " I'd want a hamster that runs on a repeater wheel."
+  }
+  if {d1_4} == 4501 {
+    property part1 = "Food!"
+  }
+  if {d1_4} == 4502 {
+    property part1 = "Mmm, food."
+  }
+  if {d1_4} == 4503 {
+    property part1 = "I can't eat, but"
+  }
+  if {d1_4} == 4504 {
+    property part1 = "Snack time?"
+  }
+  if {d2_5} == 4501 {
+    property part2 = " I run on broadcasts, not snacks."
+  }
+  if {d2_5} == 4502 {
+    property part2 = " if I could eat, I'd pick pizza. Everyone picks pizza."
+  }
+}
+
+blocks "Answers 46" {
+  if {d2_5} == 4503 {
+    property part2 = " my favorite meal is a big plate of fresh properties."
+  }
+  if {d2_5} == 4504 {
+    property part2 = " grab a snack and come back, I'll be here."
+  }
+  if {d2_5} == 4505 {
+    property part2 = " I've heard tacos are amazing."
+  }
+  if {d1_3} == 4601 {
+    property part1 = "I love music!"
+  }
+  if {d1_3} == 4602 {
+    property part1 = "Ooh, music."
+  }
+  if {d1_3} == 4603 {
+    property part1 = "La la la!"
+  }
+  if {d2_5} == 4601 {
+    property part2 = " My favorite song is the beep a trigger makes when you step on it."
+  }
+  if {d2_5} == 4602 {
+    property part2 = " I can't sing, but I can broadcast really loudly."
+  }
+  if {d2_5} == 4603 {
+    property part2 = " Roses are red, barriers are blue, wire them to buttons and they'll open for you."
+  }
+}
+
+blocks "Answers 47" {
+  if {d2_5} == 4604 {
+    property part2 = " If I could dance, I'd do the robot. Obviously."
+  }
+  if {d2_5} == 4605 {
+    property part2 = " Some maps play music in zones, which is very cool."
+  }
+  if {d1_3} == 4701 {
+    property part1 = "Games are awesome!"
+  }
+  if {d1_3} == 4702 {
+    property part1 = "I love games."
+  }
+  if {d1_3} == 4703 {
+    property part1 = "Ooh, gaming!"
+  }
+  if {d2_4} == 4701 {
+    property part2 = " Gimkit Creative is my favorite, since I live here."
+  }
+  if {d2_4} == 4702 {
+    property part2 = " Building games is even more fun than playing them."
+  }
+  if {d2_4} == 4703 {
+    property part2 = " Tag modes are great. So is anything with a boss fight."
+  }
+  if {d2_4} == 4704 {
+    property part2 = " Want to make your own game? Say IDEA."
+  }
+}
+
+blocks "Answers 48" {
+  if {d1_3} == 4801 {
+    property part1 = "Your name is " + {player} + "!"
+  }
+  if {d1_3} == 4802 {
+    property part1 = "You're " + {player} + "!"
+  }
+  if {d1_3} == 4803 {
+    property part1 = "I know you, " + {player} + "."
+  }
+  if {d2_3} == 4801 {
+    property part2 = " I read it when you stepped on SEND."
+  }
+  if {d2_3} == 4802 {
+    property part2 = " Triggers can see who stepped on them."
+  }
+  if {d1_4} == 4901 {
+    property part1 = "I was compiled today, so I'm a brand new brain."
+  }
+  if {d1_4} == 4902 {
+    property part1 = "In robot years, I'm about one broadcast old."
+  }
+}
+
+blocks "Answers 49" {
+  if {d1_4} == 4903 {
+    property part1 = "My birthday is whenever someone builds me in a map."
+  }
+  if {d1_4} == 4904 {
+    property part1 = "I'm young for an AI, but my jokes are old."
+  }
+  if {d1_3} == 5001 {
+    property part1 = "Absolutely, " + {player} + "!"
+  }
+  if {d1_3} == 5002 {
+    property part1 = "Of course you are!"
+  }
+  if {d1_3} == 5003 {
+    property part1 = "100 percent!"
+  }
+  if {d2_3} == 5001 {
+    property part2 = " You're one of the coolest builders I know."
+  }
+  if {d2_3} == 5002 {
+    property part2 = " Anyone who talks to an NPC made of blocks is cool in my book."
+  }
+  if {d2_3} == 5003 {
+    property part2 = " You're smart AND you build maps. Legend."
+  }
+}
+
+blocks "Answers 50" {
+  if {d1_5} == 5101 {
+    property part1 = "Once, a lonely trigger waited a thousand games until a player finally stepped on it. It fired so hard it broadcast to every channel at once."
+  }
+  if {d1_5} == 5102 {
+    property part1 = "A barrier wanted to see the world, so a button turned it off. It finally saw everything it had been blocking."
+  }
+  if {d1_5} == 5103 {
+    property part1 = "Long ago, a tiny NPC learned 47 words. It used them to make one hundred friends. That NPC was me!"
+  }
+  if {d1_5} == 5104 {
+    property part1 = "A sentry guarded a treasure for years. One day a player brought it a vending machine snack, and they became best friends."
+  }
+  if {d1_5} == 5105 {
+    property part1 = "Two teleporters were linked forever. No matter how far apart they were placed, they were always one step away."
+  }
+  if {d2_3} == 5101 {
+    property part2 = " The end!"
+  }
+  if {d2_3} == 5102 {
+    property part2 = " Say MORE for another."
+  }
+  if {d1_2} == 5201 {
+    property part1 = "Popups show a message on a player's screen."
+  }
+  if {d1_2} == 5202 {
+    property part1 = "For messages, use a popup or notification."
+  }
+}
+
+blocks "Answers 51" {
+  if {d2_3} == 5201 {
+    property part2 = " Trigger it from a channel when something happens, like reaching a checkpoint."
+  }
+  if {d2_3} == 5202 {
+    property part2 = " Notifications are smaller and quicker, popups stay until closed."
+  }
+  if {d2_3} == 5203 {
+    property part2 = " The game overlay can show a counter or a property all game long."
+  }
+  if {d1_2} == 5301 {
+    property part1 = "Teams are set in your game settings."
+  }
+  if {d1_2} == 5302 {
+    property part1 = "Teams change who can hurt or help who."
+  }
+  if {d2_4} == 5301 {
+    property part2 = " A team switcher device moves players between teams."
+  }
+  if {d2_4} == 5302 {
+    property part2 = " Give sentries and barriers a team so they only affect the other side."
+  }
+  if {d2_4} == 5303 {
+    property part2 = " Properties can be per team, which is great for team scores."
+  }
+  if {d2_4} == 5304 {
+    property part2 = " For tag, use a tag zone and have the it team chase the others."
+  }
+}
+
+blocks "Answers 52" {
+  if {d1_2} == 5401 {
+    property part1 = "NPCs use the character or dialogue devices."
+  }
+  if {d1_2} == 5402 {
+    property part1 = "Talking characters are great for stories."
+  }
+  if {d2_3} == 5401 {
+    property part2 = " A dialogue device shows lines and choices when a player walks up."
+  }
+  if {d2_3} == 5402 {
+    property part2 = " Use choices to transmit on channels, so answers can open doors or give items."
+  }
+  if {d2_3} == 5403 {
+    property part2 = " Or build a brain like mine: word tiles, properties and block code!"
+  }
+  if {d1_2} == 5501 {
+    property part1 = "Traps are fun!"
+  }
+  if {d1_2} == 5502 {
+    property part1 = "Time for danger."
+  }
+  if {d2_4} == 5501 {
+    property part2 = " Laser beams hurt players who touch them. Turn them on and off with a repeater for timing."
+  }
+  if {d2_4} == 5502 {
+    property part2 = " A trigger can teleport players back to the start, which feels like a lava floor."
+  }
+}
+
+blocks "Answers 53" {
+  if {d2_4} == 5503 {
+    property part2 = " Hide a trap behind a fake treasure. Players always fall for it."
+  }
+  if {d2_4} == 5504 {
+    property part2 = " Give players a warning popup before the first trap, so it feels fair."
+  }
+}
+

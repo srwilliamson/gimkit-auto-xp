@@ -41,7 +41,7 @@ tile: you = your, yourself, u, ur, you're, youre
 tile: i = i'm, im, me, my, am
 tile: are = is, r, doing, feel, feeling
 tile: not = don't, dont, isn't, never, no't, can't
-tile: like = love, enjoy, favorite, fav, food, color
+tile: like = love, enjoy, favorite, fav, color
 tile: make = build, create, add, making, do, set, made, built, created
 tile: more = another, again, else, continue, next, other, keep, going
 tile: yes = yeah, yep, sure, ok, okay, yup, course
@@ -77,6 +77,18 @@ tile: code = blocks, coding, program, script, block
 tile: item = items, weapon, weapons, loot, granter, gadget
 tile: win = end, finish, winner, won, victory
 tile: money = cash, coins, rich, earn, gold
+tile: school = homework, class, teacher, test, exam, grade, math, science
+tile: pet = pets, dog, dogs, cat, cats, animal, animals, puppy, kitten
+tile: food = pizza, eat, eating, hungry, snack, lunch, dinner, breakfast, candy
+tile: music = song, songs, sing, singing, dance, dancing
+tile: play = games, gaming, video, minecraft, roblox, fortnite, playing
+tile: name = names, called, call
+tile: old = age, years, birthday, born
+tile: story = stories, tale, adventure
+tile: popup = popups, notification, overlay, message, show, display
+tile: team = teams, tag, sides
+tile: npc = npcs, character, characters, dialogue, talking, talk
+tile: trap = traps, laser, lasers, lava, spikes, danger
 
 # ----------------------------------------------------------------
 topic: greet
@@ -85,22 +97,24 @@ ask: howdy | sup | yo | hello there | hiya | greetings
 ask: hi you | hello friend | hey you
 say: Hey {player}! | Hi {player}! | Hello, {player}! | Oh, hi {player}! | Welcome back, {player}!
 say: I'm Gizmo, the NPC whose brain is block code. | Gizmo here. | Good to see you. | (nothing)
-say: Ask me how to make something, like HOW MAKE DOOR. | What are we building today? | Want a joke, a fact, or a map idea? | Step on words, then SEND.
+say: Ask me how to make something, like HOW MAKE DOOR. | What are we building today? | Want a joke, a fact, or a map idea? | Step on words, then SEND. | Want to hear a story? Say STORY.
 
 # ----------------------------------------------------------------
 topic: how_are_you
 ask: how are you | how are you doing | how is it going | how do you feel | are you okay | how are you feeling
 ask: how you doing
+ask: are you feeling ok | are you doing good | how are you today
 say: I'm great! | Doing awesome! | All systems go! | Pretty good! | Never better!
-say: My triggers are firing and my channels are clear. | Nobody has unplugged a wire today. | Being made of blocks is fun. | (nothing)
+say: My triggers are firing and my channels are clear. | Nobody has unplugged a wire today. | Being made of blocks is fun. | (nothing) | I just finished thinking about doors. | Somebody walked over every tile today. Wild.
 say: How are you, {player}? | What about you? | How's your map going?
 
 # ----------------------------------------------------------------
 topic: happy
 ask: i am good | i'm good | good | great | i'm great | i am happy
 ask: i feel good | i'm fine | fine | i am excited | awesome | i feel great
+ask: i am not sad | not sad | not bad | i'm not upset | i am not mad
 say: Love that! | Yay! | Awesome! | Glad to hear it, {player}!
-say: Let's build something cool while you're in a good mood. | Want a map idea to match? | Good vibes make good maps. | Ask me anything.
+say: Let's build something cool while you're in a good mood. | Want a map idea to match? | Good vibes make good maps. | Ask me anything. | Share the good vibes! Say JOKE and I'll tell you one.
 
 # ----------------------------------------------------------------
 topic: sad
@@ -108,20 +122,22 @@ ask: i am sad | i'm sad | i feel bad | i'm tired | i'm stressed | sad
 ask: i am upset | today was bad | i am not happy | i'm not good | i am angry | i feel sad
 ask: not good | i am mad
 say: Aw, I'm sorry, {player}. | That sounds rough. | Sorry you feel that way. | I'm here for you, {player}.
-say: Want a joke? Say JOKE. | A short break can really help. | Building something silly might cheer you up. | You can tell me more if you want. | Remember: even the best builders have bad days.
+say: Want a joke? Say JOKE. | A short break can really help. | Building something silly might cheer you up. | You can tell me more if you want. | Remember: even the best builders have bad days. | Want a story? Say STORY. | Talking to someone you trust always helps.
 
 # ----------------------------------------------------------------
 topic: who
 ask: who are you | what are you | what is your name | are you a bot | are you an ai | are you human
 ask: who is gizmo | introduce yourself | are you real | who you | what you | tell me about yourself
 ask: what are you made of
+ask: your name | what's your name | tell me your name
 say: I'm Gizmo! | My name is Gizmo. | Gizmo here!
-say: I'm an AI built only from Gimkit devices: triggers, properties and block code. | My brain is a small neural network stored in block code. Each word tile adds its weights. | I'm a language model made of triggers and channels, with no internet at all. | I'm an NPC. Every thought I have is a broadcast between triggers.
+say: I'm an AI built only from Gimkit devices: triggers, properties and block code. | My brain is a small neural network stored in block code. Each word tile adds its weights. | I'm a language model made of triggers and channels, with no internet at all. | I'm an NPC. Every thought I have is a broadcast between triggers. | I understand sentences by adding up numbers from every word you step on.
 
 # ----------------------------------------------------------------
 topic: creator
 ask: who made you | who built you | who created you | how were you made | who make you | how do you work
 ask: how you work | why are you here
+ask: who made this | who made it | who made the bot | who built this | who created this map
 say: I was trained outside the game, then compiled into Gimkit devices. | A compiler turned my neural network into block code you can place by hand.
 say: Your words add up scores, a hidden layer mixes them, and the winner picks my answer. | Each tile adds numbers to my neurons. Think triggers pick the biggest one. | No loops in Gimkit, so my thoughts pass from trigger to trigger on channels.
 
@@ -131,7 +147,7 @@ ask: help | help me | i need help | what can you do | what can i ask | i'm stuck
 ask: i'm confused | how do i talk to you | what do you know | how do i use you | can you help | what can you help with
 ask: how help
 say: Step on word tiles to make a sentence, then step on SEND. | Walk over words, then SEND. CLEAR starts over.
-say: I know devices: door, shop, timer, wire, channel, trigger, zone, counter and more. | Try: HOW MAKE DOOR, WHAT CHANNEL, JOKE, IDEA, or FACT. | Say MORE after any answer to get another one. | I can chat too: HI, HOW ARE YOU, I SAD, YOU COOL.
+say: I know devices: door, shop, timer, wire, channel, trigger, zone, counter and more. | Try: HOW MAKE DOOR, WHAT CHANNEL, JOKE, IDEA, or FACT. | Say MORE after any answer to get another one. | I can chat too: HI, HOW ARE YOU, I SAD, YOU COOL. | New: ask me about school, pets, food, music, games, stories, or your name.
 
 # ----------------------------------------------------------------
 topic: more
@@ -162,7 +178,8 @@ say: I'm here if you change your mind. | Want a joke instead? | (nothing)
 topic: joke
 ask: tell me a joke | joke | say something funny | make me laugh | another joke | do you know any jokes
 ask: funny | lol | i like jokes | joke please
-say: Why did the trigger break up with the button? It felt pushed around. | Why don't barriers win arguments? They always get turned off. | I told a counter a joke. It said: that's one. | Why was the zone so calm? It had great boundaries. | I'd tell you a channel joke, but you might not be tuned in. | Why did the player bring a ladder to parkour? The checkpoint was on another level. | What's a teleporter's favorite game? Hide and seek. It's always somewhere else. | Why are sentries bad at poker? Everyone can see them coming. | Why did the wire feel important? It was connected to everything. | My property and I are close. We share everything... globally. | Why did the popup go to school? To improve its message. | What do you call a lazy repeater? A once-er. | Why did the barrier go to therapy? It had trouble opening up. | What did the checkpoint say to the player? I'll always take you back. | Why was the counter so calm? It knew everything adds up. | Why did the vending machine get a job? It needed more change in its life. | Why do lasers make bad friends? They're always cutting you off.
+ask: i like jokes | do you like jokes | more jokes
+say: Why did the trigger break up with the button? It felt pushed around. | Why don't barriers win arguments? They always get turned off. | I told a counter a joke. It said: that's one. | Why was the zone so calm? It had great boundaries. | I'd tell you a channel joke, but you might not be tuned in. | Why did the player bring a ladder to parkour? The checkpoint was on another level. | What's a teleporter's favorite game? Hide and seek. It's always somewhere else. | Why are sentries bad at poker? Everyone can see them coming. | Why did the wire feel important? It was connected to everything. | My property and I are close. We share everything... globally. | Why did the popup go to school? To improve its message. | What do you call a lazy repeater? A once-er. | Why did the barrier go to therapy? It had trouble opening up. | What did the checkpoint say to the player? I'll always take you back. | Why was the counter so calm? It knew everything adds up. | Why did the vending machine get a job? It needed more change in its life. | Why do lasers make bad friends? They're always cutting you off. | Why did the map maker go broke? Too many free items. | What do you call a sentry that tells jokes? A pun-ishment. | Why was the teleporter late? It took a shortcut. | What's a zone's favorite dance? The enter and exit shuffle. | Why did the property feel lonely? Nobody ever got it. | Why do triggers make good friends? They always react to you. | Knock knock. Who's there? Barrier. Barrier who? Barrier-ly made it through that door!
 say: Ha! | Say MORE for another. | (nothing)
 
 # ----------------------------------------------------------------
@@ -170,12 +187,12 @@ topic: fact
 ask: tell me a fact | fun fact | teach me something | something interesting | random fact | fact
 ask: i like facts | teach me
 say: Fun fact: | Did you know? | Here's one:
-say: Octopuses have three hearts and blue blood. | Honey never spoils. Archaeologists found edible honey in ancient tombs. | Bananas are berries, but strawberries aren't. | Sharks are older than trees. | A day on Venus is longer than a year on Venus. | Wombat poop is cube shaped. | There are more possible chess games than atoms in the known universe. | Sloths can hold their breath longer than dolphins. | Your brain uses about 20 percent of your body's energy. | Lightning is about five times hotter than the surface of the sun. | Some turtles can breathe through their butts. | The Eiffel Tower grows about 15 cm taller in summer heat. | A group of flamingos is called a flamboyance. | Butterflies taste with their feet. | The shortest war in history lasted about 38 minutes. | Cows have best friends and get stressed when apart.
+say: Octopuses have three hearts and blue blood. | Honey never spoils. Archaeologists found edible honey in ancient tombs. | Bananas are berries, but strawberries aren't. | Sharks are older than trees. | A day on Venus is longer than a year on Venus. | Wombat poop is cube shaped. | There are more possible chess games than atoms in the known universe. | Sloths can hold their breath longer than dolphins. | Your brain uses about 20 percent of your body's energy. | Lightning is about five times hotter than the surface of the sun. | Some turtles can breathe through their butts. | The Eiffel Tower grows about 15 cm taller in summer heat. | A group of flamingos is called a flamboyance. | Butterflies taste with their feet. | The shortest war in history lasted about 38 minutes. | Cows have best friends and get stressed when apart. | Octopuses can taste things with their arms. | A bolt of lightning contains enough energy to toast about 100,000 slices of bread. | Koalas sleep up to 22 hours a day. | The first video game is often said to be Tennis for Two, made in 1958. | Hot water can freeze faster than cold water in some conditions. It's called the Mpemba effect. | There are more trees on Earth than stars in the Milky Way. | A single cloud can weigh more than a million pounds. | Your nose can remember about 50,000 different smells.
 
 # ----------------------------------------------------------------
 topic: riddle
 ask: tell me a riddle | riddle | give me a riddle | puzzle | i like riddles
-say: What has keys but can't open locks? A keyboard! | The more you take, the more you leave behind. What are they? Footsteps! | What gets wetter the more it dries? A towel! | What has a face and two hands but no arms? A clock! | What can you catch but not throw? A cold! | What has one eye but can't see? A needle! | What goes up but never comes down? Your age! | What has many teeth but can't bite? A comb! | I'm tall when I'm young and short when I'm old. What am I? A candle! | What runs but never walks? A river!
+say: What has keys but can't open locks? A keyboard! | The more you take, the more you leave behind. What are they? Footsteps! | What gets wetter the more it dries? A towel! | What has a face and two hands but no arms? A clock! | What can you catch but not throw? A cold! | What has one eye but can't see? A needle! | What goes up but never comes down? Your age! | What has many teeth but can't bite? A comb! | I'm tall when I'm young and short when I'm old. What am I? A candle! | What runs but never walks? A river! | What has hands but can't clap? A clock! | What has a neck but no head? A bottle! | What can travel around the world while staying in a corner? A stamp! | The more you have of it, the less you see. What is it? Darkness! | What has to be broken before you can use it? An egg! | What belongs to you, but others use it more than you? Your name!
 say: Say MORE for another. | (nothing)
 
 # ----------------------------------------------------------------
@@ -183,19 +200,20 @@ topic: idea
 ask: give me an idea | what should i build | map ideas | i'm out of ideas | idea please | what should i make
 ask: inspire me | i am bored | what game should i make | idea | make idea | i need an idea
 say: Idea: | Try this: | Ooh, how about | Here's one:
-say: an escape room where hidden buttons open barriers one by one. | a tower climb with a new trap on every floor and a checkpoint between. | a treasure hunt: hide items and count finds with a counter. | a quiz race where each right answer drops the next barrier. | a maze of teleporters that send you to random rooms. | a boss fight with sentries and a shop between waves. | a zombie survival where a timer counts down to rescue. | a hide and seek map with zones that tell seekers they're close. | a mini town with shops, jobs that pay cash, and a bank. | a story adventure told with popups and talking NPCs like me! | a capture the flag map with zones as bases. | a cooking game where items combine at vending machines. | a floor is lava map where barriers vanish one by one. | a detective mystery where clues are hidden behind buttons.
+say: an escape room where hidden buttons open barriers one by one. | a tower climb with a new trap on every floor and a checkpoint between. | a treasure hunt: hide items and count finds with a counter. | a quiz race where each right answer drops the next barrier. | a maze of teleporters that send you to random rooms. | a boss fight with sentries and a shop between waves. | a zombie survival where a timer counts down to rescue. | a hide and seek map with zones that tell seekers they're close. | a mini town with shops, jobs that pay cash, and a bank. | a story adventure told with popups and talking NPCs like me! | a capture the flag map with zones as bases. | a cooking game where items combine at vending machines. | a floor is lava map where barriers vanish one by one. | a detective mystery where clues are hidden behind buttons. | a racing map with teleporters as shortcuts and a timer for laps. | a museum where each room teaches a fact with popups. | a heist map where you sneak past sentries to reach a vault. | a parkour tower where each floor is themed like a different season. | a farming sim where items grow over time with repeaters. | a giant board game where a random number moves you around. | a ghost hunt in a dark mansion with zones that trigger scares. | an obstacle course where the floor changes when a counter goes up. | a talking NPC like me, with your own topics and answers!
 
 # ----------------------------------------------------------------
 topic: game
 ask: what is gimkit | what is creative | what is this game | how does creative work | how do i make a game | how do i make a map
 ask: what is this map | i like gimkit | where do i start | how do i start building
 say: Gimkit Creative lets you build your own game maps. | In Creative, you build maps with terrain and devices.
-say: Place devices, then connect them with wires or channels so one event causes another. | Start small: a spawn pad, some terrain, and a button that opens a barrier. | Devices are the logic: buttons, triggers, counters, barriers, zones and more. | Test often! Most bugs are a channel name typed two different ways.
+say: Place devices, then connect them with wires or channels so one event causes another. | Start small: a spawn pad, some terrain, and a button that opens a barrier. | Devices are the logic: buttons, triggers, counters, barriers, zones and more. | Test often! Most bugs are a channel name typed two different ways. | Use the preview of your map often. Bugs hide in untested corners. | Plan your map on paper first: rooms, devices, and what triggers what.
 
 # ----------------------------------------------------------------
 topic: like
 ask: what do you like | what is your favorite | do you like gimkit | what you like | your favorite color | favorite food
 ask: favorite game
+ask: do you like parkour | do you like doors | do you like gimkit | what do you love
 say: I like | My favorite thing is | Honestly? I love
 say: channels. They're how I think. | players who test their maps. | parkour maps, even though I can't jump. | the color of a working wire. | when someone steps on SEND.
 
@@ -210,6 +228,7 @@ say: You're pretty cool too. | My neurons are blushing. | I'll tell my triggers.
 topic: dumb
 ask: you are dumb | you're stupid | you dumb | you suck | you are useless | i hate you
 ask: you are boring | you are not smart | you are not cool | not funny | worst bot | you not cool
+ask: you are not funny | you are not nice | i don't like you | not cool
 say: Fair, I'm only made of blocks. | Ouch! | Sorry about that, {player}.
 say: I'm trying my best with a few hundred numbers. | Try asking about a device, that's where I'm smartest. | Teach me more by editing my training sentences!
 
@@ -225,35 +244,35 @@ topic: thanks
 ask: thanks | thank you | thx | ty | thanks gizmo | thank you so much
 ask: that helped | appreciate it | thanks for the help
 say: You're welcome, {player}! | Anytime! | No problem! | Happy to help!
-say: Happy building. | That's what NPCs are for. | Come back if you get stuck. | (nothing)
+say: Happy building. | That's what NPCs are for. | Come back if you get stuck. | (nothing) | Go build something awesome. | You're a great student, {player}.
 
 # ----------------------------------------------------------------
 topic: bye
 ask: bye | goodbye | see you later | bye gizmo | good night | cya
 ask: i am leaving | later | bye bye
 say: Bye, {player}! | See you later! | Goodbye! | Catch you later, {player}!
-say: Good luck with your map. | Come back soon. | I'll keep the triggers warm. | (nothing)
+say: Good luck with your map. | Come back soon. | I'll keep the triggers warm. | (nothing) | Don't forget to save your map! | Remember: test, fix, repeat.
 
 # ----------------------------------------------------------------
 topic: door
 ask: how do i make a door | door | make a door | how make door | door help | how do i make a button open a door
 ask: what door | how do i open a door | make a locked door | how do i unlock a door with a key
 say: Doors are barriers you switch off. | Easy! | Here's a door:
-say: Put a barrier in the doorway. Set a button to transmit on channel open, and set the barrier to deactivate when receiving open. | Place a barrier, then wire a button to it: when pressed, deactivate barrier. | For a key door, use a trigger in the doorway. Only let it open the barrier if the player has the key item. | To close a door again, have a second button or a repeater send the barrier an activate signal.
+say: Put a barrier in the doorway. Set a button to transmit on channel open, and set the barrier to deactivate when receiving open. | Place a barrier, then wire a button to it: when pressed, deactivate barrier. | For a key door, use a trigger in the doorway. Only let it open the barrier if the player has the key item. | To close a door again, have a second button or a repeater send the barrier an activate signal. | For a timed door, have a repeater close the barrier again after a few seconds. | For a team door, only let the trigger open the barrier if the player is on the right team.
 
 # ----------------------------------------------------------------
 topic: shop
 ask: how do i make a shop | make a store | shop help | how do i sell items | shop | how make shop
 ask: what shop | how do i let players buy stuff | vending machine
 say: Shops use vending machines. | Use a vending machine!
-say: Pick the item it grants and what it costs. Cash is the usual currency. | Line several vending machines up in a room and give each a different item and price. | You can have the purchase transmit on a channel, so buying a key can open a door. | Give players ways to earn cash first, like knocking out sentries or answering questions.
+say: Pick the item it grants and what it costs. Cash is the usual currency. | Line several vending machines up in a room and give each a different item and price. | You can have the purchase transmit on a channel, so buying a key can open a door. | Give players ways to earn cash first, like knocking out sentries or answering questions. | Put a popup by the shop door telling players what each item does. | Sell keys, power ups or cosmetics. Players love a good upgrade.
 
 # ----------------------------------------------------------------
 topic: timer
 ask: how do i make a timer | timer help | how do i add a countdown | make a timer | timer | how make timer
 ask: what timer | how long is the game
 say: Timers use a repeater and a counter. | Easy way: game settings can set a time limit.
-say: Make a repeater fire every second and decrement a counter. When the counter hits 0, transmit game over. | Show the counter on the game overlay so everyone sees the countdown. | For a stopwatch, increment the counter instead and stop the repeater at the finish.
+say: Make a repeater fire every second and decrement a counter. When the counter hits 0, transmit game over. | Show the counter on the game overlay so everyone sees the countdown. | For a stopwatch, increment the counter instead and stop the repeater at the finish. | To show seconds left, put the counter on the game overlay. | Add a zone that pauses the timer by stopping the repeater while players are inside.
 
 # ----------------------------------------------------------------
 topic: parkour
@@ -266,7 +285,7 @@ say: start with easy jumps and make them harder slowly. | put a checkpoint every
 topic: quiz
 ask: how do i make a quiz | how do i add questions | quiz help | quiz | how make quiz | make a quiz game
 ask: what quiz | how do questions work | questioner
-say: Use a questioner device. | Quizzes use the questioner.
+say: Use a questioner device. | Quizzes use the questioner. | use teleporters to send fallen players back to the last floor. | add a hidden shortcut for pros behind a secret barrier.
 say: It asks questions from a kit and can transmit on separate channels for right and wrong answers. | Wire right answers to a counter for score, or to a barrier to open the next room. | Give cash or items for right answers with an item granter.
 
 # ----------------------------------------------------------------
@@ -274,14 +293,14 @@ topic: wire
 ask: what is a wire | how do wires work | how do i connect devices | wire | what wire | how wire
 ask: wire help | how do i link devices
 say: A wire links two devices. | Wires connect one device to another.
-say: You pick a when on the first device and a then on the second, like button pressed, then barrier deactivate. | Wires are great for one-to-one links. For many devices, channels are cleaner. | If a wire seems broken, check you picked the right when and then.
+say: You pick a when on the first device and a then on the second, like button pressed, then barrier deactivate. | Wires are great for one-to-one links. For many devices, channels are cleaner. | If a wire seems broken, check you picked the right when and then. | Wires work best for nearby devices. Far apart? Use a channel. | You can wire one device to many devices, but it gets messy fast.
 
 # ----------------------------------------------------------------
 topic: channel
 ask: what is a channel | how do channels work | channels vs wires | channel | what channel | how channel
 ask: channel help | how do i broadcast | what is transmit
 say: A channel is a named message. | Channels broadcast by name.
-say: One device transmits on a channel and every device listening on that channel reacts. | Type the exact same name in both devices. Capitals count! | Block code can broadcast on channels too. That's how I think: every step of my brain is a broadcast.
+say: One device transmits on a channel and every device listening on that channel reacts. | Type the exact same name in both devices. Capitals count! | Block code can broadcast on channels too. That's how I think: every step of my brain is a broadcast. | Channels are how lots of devices react to one event, like a whole room lighting up. | A good habit: name channels after what they do, like open door or start round.
 
 # ----------------------------------------------------------------
 topic: button
@@ -295,21 +314,21 @@ topic: barrier
 ask: what is a barrier | how do barriers work | barrier | what barrier | how barrier | how do i make a wall disappear
 ask: barrier help | make a wall
 say: A barrier is a wall you can switch on and off. | Barriers block paths.
-say: Deactivate it to open the way, activate it to close it. | Make it invisible and you have a secret wall. | Use them as doors, gates between levels, or to lock players in a boss room.
+say: Deactivate it to open the way, activate it to close it. | Make it invisible and you have a secret wall. | Use them as doors, gates between levels, or to lock players in a boss room. | A barrier that turns on behind players makes a great no-going-back moment.
 
 # ----------------------------------------------------------------
 topic: teleport
 ask: what is a teleporter | how do teleporters work | teleporter | what teleporter | how teleport | how do i teleport players
 ask: teleporter help | make a portal
 say: Teleporters move players instantly. | Link two teleporters.
-say: Give a teleporter a target and walking in sends players there. | A trigger can teleport players too, which is handy for traps and level ends. | Use them for lobbies, level select rooms and mazes.
+say: Give a teleporter a target and walking in sends players there. | A trigger can teleport players too, which is handy for traps and level ends. | Use them for lobbies, level select rooms and mazes. | Send players to a secret room with a hidden teleporter.
 
 # ----------------------------------------------------------------
 topic: trigger
 ask: what is a trigger | how do triggers work | trigger | what trigger | how trigger | trigger help
 ask: make a trigger
 say: A trigger is an invisible box that fires when a player walks in. | Triggers react to players or channels.
-say: It can transmit on a channel, or run block code. My word tiles are triggers! | Set trigger when receiving on channel to fire it from other devices too. | Use them for traps, cutscenes and checkpoints that do extra stuff.
+say: It can transmit on a channel, or run block code. My word tiles are triggers! | Set trigger when receiving on channel to fire it from other devices too. | Use them for traps, cutscenes and checkpoints that do extra stuff. | Set a trigger's delay to stop players spamming it.
 
 # ----------------------------------------------------------------
 topic: counter
@@ -323,14 +342,14 @@ topic: zone
 ask: what is a zone | how do zones work | zone | zone help | what zone | how do i detect players in an area
 ask: make a zone
 say: A zone is an area that knows who's inside. | Zones track players in an area.
-say: It can transmit when a player enters or leaves. | Use them for safe zones, capture points, or starting music in a room. | Zones can run block code too.
+say: It can transmit when a player enters or leaves. | Use them for safe zones, capture points, or starting music in a room. | Zones can run block code too. | A zone around a boss room can start the fight the moment someone walks in.
 
 # ----------------------------------------------------------------
 topic: enemy
 ask: how do i make enemies | what is a sentry | sentry | enemy | how make enemy | boss fight
 ask: how do i make a boss | what enemy
 say: Sentries are your enemies. | For enemies, use sentries.
-say: Set their health, damage and team, then wire knocked out to a reward. | For a boss, give a sentry lots of health and lock the room with barriers until it's knocked out. | Count knockouts with a counter to open the next wave.
+say: Set their health, damage and team, then wire knocked out to a reward. | For a boss, give a sentry lots of health and lock the room with barriers until it's knocked out. | Count knockouts with a counter to open the next wave. | Put a health bar on the overlay so players can see the boss losing. | Make waves: when a counter of knockouts hits a number, open the next room of sentries.
 
 # ----------------------------------------------------------------
 topic: checkpoint
@@ -351,7 +370,7 @@ topic: code
 ask: what is block code | how does block code work | code | can i code in gimkit | how do i program | coding help
 ask: blocks | what code | how code
 say: Block code is like Scratch inside a device. | Some devices can run block code.
-say: Snap blocks together: get and set properties, do math, compare, and broadcast on channels. | There are no loops, so chain devices with channels instead. That's how I work! | Each program fits about 75 blocks, so split big ideas across devices.
+say: Snap blocks together: get and set properties, do math, compare, and broadcast on channels. | There are no loops, so chain devices with channels instead. That's how I work! | Each program fits about 75 blocks, so split big ideas across devices. | Gimkit counts every piece, even property names, so keep programs short. | Properties are the memory of block code. Set them, get them, compare them.
 
 # ----------------------------------------------------------------
 topic: item
@@ -365,14 +384,14 @@ topic: win
 ask: how do i end the game | how do players win | how do i make a finish | win | how do i pick a winner | end game
 ask: how make win | finish line
 say: Use the end game device. | Winning uses end game.
-say: Put a trigger at the finish line and have it activate end game. | Or end the game when a counter hits the goal, like 10 coins collected. | Game settings can also end it on a time limit.
+say: Put a trigger at the finish line and have it activate end game. | Or end the game when a counter hits the goal, like 10 coins collected. | Game settings can also end it on a time limit. | Show a popup with the winner's name before the game ends.
 
 # ----------------------------------------------------------------
 topic: money
 ask: how do i get money | how do i earn cash | how do i get rich | money | cash | how make money
 ask: how do i give cash
 say: In Creative, the map maker decides how cash works. | Cash is up to the builder.
-say: Common ways: answer questions, knock out sentries, or collect items. | Give cash with an item granter set to cash, and spend it at vending machines. | Show players their cash goal with the game overlay.
+say: Common ways: answer questions, knock out sentries, or collect items. | Give cash with an item granter set to cash, and spend it at vending machines. | Show players their cash goal with the game overlay. | Make players save up: put the best item at a high price.
 
 # ----------------------------------------------------------------
 topic: unknown
@@ -380,6 +399,82 @@ ask: (nothing) | (nothing) | (nothing) | make | what | how
 ask: i | are | i are | how what | make what | i like
 say: Hmm, I'm not sure what you mean. | I didn't get that one. | My circuits are puzzled.
 say: Add a topic word, like DOOR or JOKE. | Try: HOW MAKE DOOR. | Step on HELP for ideas. | I know about devices, jokes, facts and ideas.
+
+# ---------------------------------------------------------------- small talk (added)
+topic: school
+ask: i have school | school is hard | i have homework | i hate school | i like school | what about school
+ask: i have a test | school | homework | my teacher | i am in class
+say: School, huh? | Ah, school. | Homework time? | I hear you, {player}.
+say: Fun fact: building maps is basically a science project. | Take breaks, it helps your brain remember. | You've got this! | Learning is just leveling up in real life. | Pro tip: teach someone else and you'll remember it twice as well. | At least Gimkit makes studying a game!
+
+topic: pets
+ask: do you have a pet | i have a dog | i have a cat | i like dogs | i like cats | pets
+ask: what is your favorite animal | do you like animals | my dog | my cat | pet
+say: Pets are the best! | Aww! | I love animals, {player}!
+say: If I had a pet it would be a pixel cat that sits on the SEND tile. | Dogs make great checkpoint guards. | Cats would definitely knock over my barriers. | What's your pet's name? Step on words to tell me about it! | I'd want a hamster that runs on a repeater wheel.
+
+topic: food
+ask: i am hungry | what is your favorite food | do you eat | food | pizza | i like pizza
+ask: what do you eat | i want a snack | lunch | dinner time
+say: Food! | Mmm, food. | I can't eat, but | Snack time?
+say: I run on broadcasts, not snacks. | if I could eat, I'd pick pizza. Everyone picks pizza. | my favorite meal is a big plate of fresh properties. | grab a snack and come back, I'll be here. | I've heard tacos are amazing.
+
+topic: music
+ask: do you like music | what music do you like | can you sing | sing a song | music | song
+ask: i like music | what is your favorite song | dance
+say: I love music! | Ooh, music. | La la la!
+say: My favorite song is the beep a trigger makes when you step on it. | I can't sing, but I can broadcast really loudly. | Roses are red, barriers are blue, wire them to buttons and they'll open for you. | If I could dance, I'd do the robot. Obviously. | Some maps play music in zones, which is very cool.
+
+topic: games
+ask: do you play games | what games do you like | what is your favorite game | i like games | play | i play minecraft
+ask: do you play roblox | i play fortnite | video games | let's play
+say: Games are awesome! | I love games. | Ooh, gaming!
+say: Gimkit Creative is my favorite, since I live here. | Building games is even more fun than playing them. | Tag modes are great. So is anything with a boss fight. | Want to make your own game? Say IDEA.
+
+topic: my_name
+ask: what is my name | do you know my name | who am i | what am i called | my name | say my name
+say: Your name is {player}! | You're {player}! | I know you, {player}.
+say: I read it when you stepped on SEND. | Triggers can see who stepped on them. | (nothing)
+
+topic: age
+ask: how old are you | what is your age | when is your birthday | when were you born | are you old | age
+ask: how old | how old is it | how old r u | how old is gizmo really
+say: I was compiled today, so I'm a brand new brain. | In robot years, I'm about one broadcast old. | My birthday is whenever someone builds me in a map. | I'm young for an AI, but my jokes are old.
+
+topic: me_cool
+ask: am i cool | i am cool | am i smart | i am smart | i am the best | am i the best
+ask: am i nice | am i great
+say: Absolutely, {player}! | Of course you are! | 100 percent!
+say: You're one of the coolest builders I know. | Anyone who talks to an NPC made of blocks is cool in my book. | You're smart AND you build maps. Legend.
+
+topic: story
+ask: tell me a story | story | do you know a story | tell a story | i want a story | another story
+say: Once, a lonely trigger waited a thousand games until a player finally stepped on it. It fired so hard it broadcast to every channel at once. | A barrier wanted to see the world, so a button turned it off. It finally saw everything it had been blocking. | Long ago, a tiny NPC learned 47 words. It used them to make one hundred friends. That NPC was me! | A sentry guarded a treasure for years. One day a player brought it a vending machine snack, and they became best friends. | Two teleporters were linked forever. No matter how far apart they were placed, they were always one step away.
+say: The end! | Say MORE for another. | (nothing)
+
+# ---------------------------------------------------------------- building help (added)
+topic: popup
+ask: what is a popup | how do i show a message | how do popups work | popup | how do i show text to players | notification
+ask: how make popup | overlay | how do i display a message
+say: Popups show a message on a player's screen. | For messages, use a popup or notification.
+say: Trigger it from a channel when something happens, like reaching a checkpoint. | Notifications are smaller and quicker, popups stay until closed. | The game overlay can show a counter or a property all game long.
+
+topic: team
+ask: how do i make teams | what is a team | team | how do teams work | make a tag game | team help
+say: Teams are set in your game settings. | Teams change who can hurt or help who.
+say: A team switcher device moves players between teams. | Give sentries and barriers a team so they only affect the other side. | Properties can be per team, which is great for team scores. | For tag, use a tag zone and have the it team chase the others.
+
+topic: npc
+ask: how do i make an npc | how do i make a talking character | npc | dialogue | how do npcs work | how make npc
+ask: how do i make a character talk | how did you make gizmo talk
+say: NPCs use the character or dialogue devices. | Talking characters are great for stories.
+say: A dialogue device shows lines and choices when a player walks up. | Use choices to transmit on channels, so answers can open doors or give items. | Or build a brain like mine: word tiles, properties and block code!
+
+topic: trap
+ask: how do i make a trap | trap | lava | how do lasers work | how make trap | make a laser trap
+ask: how do i make a floor that hurts | danger zone
+say: Traps are fun! | Time for danger.
+say: Laser beams hurt players who touch them. Turn them on and off with a repeater for timing. | A trigger can teleport players back to the start, which feels like a lava floor. | Hide a trap behind a fake treasure. Players always fall for it. | Give players a warning popup before the first trap, so it feels fair.
 
 # ---------------------------------------------------------------- checks
 test: hey there gizmo => greet
@@ -433,4 +528,41 @@ test: no thanks => no
 test: do you like parkour => like
 test: are we friends => friend
 
-demo: hi | how are you | i happy | who you | how make door | more | what channel | why | joke | more | i sad | idea | how make timer | enemy | you cool | you not cool | i like you | fact | what | thanks | bye
+test: you are not cool => dumb
+test: you not funny => dumb
+test: i am not sad => happy
+test: i not good => sad
+test: not a fan of you => dumb
+test: how are you gizmo => how_are_you
+test: what are you => who
+test: how do i make a door open => door
+test: i like jokes => joke
+test: i like you gizmo => cool
+test: you are my friend => friend
+test: more jokes => joke
+test: tell me more => more
+test: what is a zone => zone
+test: how do zones work => zone
+test: who made gizmo => creator
+test: make a shop with items => shop
+test: how do i win => win
+test: why not => why
+test: i hate you => dumb
+
+test: what's my name => my_name
+test: your name => who
+test: my dog is cute => pets
+test: i'm hungry => food
+test: sing me a song => music
+test: what games do you play => games
+test: how old is gizmo => age
+test: am i cool gizmo => me_cool
+test: tell me a story please => story
+test: how do i show a popup => popup
+test: how do i add teams => team
+test: i have so much homework => school
+
+test: how do i make a character talk => npc
+test: make a lava floor => trap
+
+demo: hi | what is my name | how are you | i happy | who you | how make door | more | what channel | why | joke | more | i sad | idea | how make timer | enemy | you cool | you not cool | i like you | fact | what | thanks | bye
